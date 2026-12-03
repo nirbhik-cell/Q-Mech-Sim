@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# generated website (rebuilt by docs/build_site.py and the pages workflow)
+site/
+_site/
+.jekyll-cache/
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,110 @@
+{
+  "channels": {
+    "dephasing, p = 0.25": {
+      "completeness_defect": 1.1102230246251565e-16,
+      "min_choi_eigenvalue": 0.0,
+      "worst_validity_defect_200_random_states": 4.450879200869057e-16
+    },
+    "bit flip, p = 0.25": {
+      "completeness_defect": 1.1102230246251565e-16,
+      "min_choi_eigenvalue": 0.0,
+      "worst_validity_defect_200_random_states": 5.551454266847677e-16
+    },
+    "depolarizing, p = 0.4": {
+      "completeness_defect": 0.0,
+      "min_choi_eigenvalue": 0.19999999999999993,
+      "worst_validity_defect_200_random_states": 4.449263316463604e-16
+    },
+    "amplitude damping, g = 0.6": {
+      "completeness_defect": 0.0,
+      "min_choi_eigenvalue": 0.0,
+      "worst_validity_defect_200_random_states": 4.447123960378081e-16
+    }
+  },
+  "relaxation": {
+    "omega": 2.0,
+    "t1": 6.0,
+    "t2": 4.0,
+    "s_eq": -0.6,
+    "max_lindblad_minus_bloch": 4.210520820890906e-14,
+    "max_ode_minus_expm": 1.8877463392950885e-13,
+    "fitted_t1": 5.999999999999946,
+    "fitted_t2": 3.999999999999993,
+    "max_validity_defect": 2.6645352591003757e-15,
+    "steady_state_sz": -0.6000000000000001
+  },
+  "thermal": [
+    {
+      "kT_over_hbar_omega": 0.2,
+      "population_ratio_up_over_down": 0.006737946999085466,
+      "boltzmann": 0.006737946999085467
+    },
+    {
+      "kT_over_hbar_omega": 0.5,
+      "population_ratio_up_over_down": 0.13533528323661265,
+      "boltzmann": 0.1353352832366127
+    },
+    {
+      "kT_over_hbar_omega": 1.0,
+      "population_ratio_up_over_down": 0.36787944117144245,
+      "boltzmann": 0.36787944117144233
+    },
+    {
+      "kT_over_hbar_omega": 2.0,
+      "population_ratio_up_over_down": 0.6065306597126334,
+      "boltzmann": 0.6065306597126334
+    },
+    {
+      "kT_over_hbar_omega": 5.0,
+      "population_ratio_up_over_down": 0.8187307530779818,
+      "boltzmann": 0.8187307530779818
+    }
+  ],
+  "damped_rabi": {
+    "max_error": 3.4416913763379853e-15
+  },
+  "entanglement": {
+    "max_error_each": [
+      8.881784197001252e-16,
+      4.440892098500626e-16,
+      6.251665851664256e-13,
+      3.4638958368304884e-14
+    ],
+    "sudden_death_gamma": 0.5,
+    "sudden_death_gamma_t": 0.6931471805599453,
+    "bell_entanglement_entropy_bits": 0.9999999999999999,
+    "bell_global_purity": 1.0000000000000004,
+    "bell_reduced_purity": 0.5
+  },
+  "central_spin": {
+    "couplings": [
+      0.3028561622153597,
+      0.599422289952092,
+      0.6811986860986861,
+      0.22295120669755564,
+      0.3183408676619648,
+      0.9425688183682956,
+      0.2563364609233575,
+      0.3038191595194384,
+      0.9586627626334201,
+      0.6975068742371062,
+      0.49519449898383283,
+      0.6091120174426101
+    ],
+    "max_full_minus_product": [
+      4.440892098500626e-16,
+      9.43689570931383e-16,
+      3.885780586188048e-16,
+      2.220446049250313e-15
+    ],
+    "mean_coherence_after_t4": {
+      "1": 0.6359849820146011,
+      "3": 0.26859027824775855,
+      "6": 0.10009858926163973,
+      "12": 0.010495422494516451
+    },
+    "max_gaussian_error_t_below_0.5": 0.007946844600735914,
+    "joint_state_norm_defect": 1.1102230246251565e-15,
+    "revival_N1_coherence_at_pi_over_g": 1.0
+  }
+}

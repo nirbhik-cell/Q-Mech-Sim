@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-mechanics-lab"
+version = "0.1.0"
+description = "Quantum mechanics solved numerically: bound states, tunnelling, time evolution, spin and density matrices, checked against exact results."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Nirbhik Gupta" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "jupyter", "ipykernel", "nbformat", "nbconvert"]
+docs = ["markdown", "pygments"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["quantum_mechanics*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+src = [".", "tests", "scripts"]
+extend-exclude = ["notebooks", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "NPY"]
+ignore = ["N803", "N806"]  # physics notation: H, V, L, N, D2 are idiomatic
+
+[tool.ruff.lint.per-file-ignores]
+"docs/build_site.py" = ["E501"]
