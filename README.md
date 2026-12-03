@@ -14,7 +14,7 @@ It is ongoing work. The notes record how accurate the results are and where the 
 
 **Infinite square well.** The starting point, because everything is known exactly: $E_n=n^2\pi^2\hbar^2/2mL^2$. I replace $\psi''$ by a three point difference and solve the resulting sparse matrix. The energy error follows $(n\pi h/L)^2/12$, so it is second order in the grid spacing $h$ and worse for higher levels. ([results](docs/results/infinite_well.md))
 
-**Harmonic oscillator.** The same method with $V=	frac12m\omega^2x^2$. Besides the evenly spaced levels, it is a good place to compare quantum and classical probability densities. ([results](docs/results/harmonic_oscillator.md))
+**Harmonic oscillator.** The same method with $V=\tfrac12m\omega^2x^2$. Besides the evenly spaced levels, it is a good place to compare quantum and classical probability densities. ([results](docs/results/harmonic_oscillator.md))
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="results/figures/oscillator_classical-dark.png"><img src="results/figures/oscillator_classical.png" alt="Quantum and classical oscillator densities"></picture>
 
@@ -30,13 +30,27 @@ It is ongoing work. The notes record how accurate the results are and where the 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="results/figures/dynamics_revival-dark.png"><img src="results/figures/dynamics_revival.png" alt="Wave packet revival in the infinite well"></picture>
 
-**Spin 1/2.** Measurement, precession and Rabi oscillations with $2	imes2$ matrices and the Bloch sphere. ([results](docs/results/spin.md))
+**Spin 1/2.** Measurement, precession and Rabi oscillations with $2\times2$ matrices and the Bloch sphere. ([results](docs/results/spin.md))
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="results/figures/spin_bloch_larmor-dark.png"><img src="results/figures/spin_bloch_larmor.png" alt="Larmor precession on the Bloch sphere"></picture>
 
 **Density matrices.** Mixed states, noise channels, the Lindblad equation, entanglement and a small model of decoherence. ([results](docs/results/density.md))
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="results/figures/density_central_spin-dark.png"><img src="results/figures/density_central_spin.png" alt="Coherence of a spin coupled to other spins"></picture>
+
+## Interactive demos
+
+Every topic can also be tried in the browser on the project website. Change a quantum number, a width or a time and the graphs follow. The static figures stay on the same pages.
+
+| Topic | Interactive now | Future |
+|---|---|---|
+| Infinite square well | [any n, exact against grid values](https://nirbhik-cell.github.io/Q-Mech-Sim/infinite-well/) | |
+| Harmonic oscillator | [eigenstates against the classical density](https://nirbhik-cell.github.io/Q-Mech-Sim/harmonic-oscillator/) | |
+| Finite square well | [depth, width and bound states](https://nirbhik-cell.github.io/Q-Mech-Sim/finite-well/) | |
+| Tunnelling | [one to six barriers](https://nirbhik-cell.github.io/Q-Mech-Sim/tunnelling/) | |
+| Time evolution | [wave packet revival](https://nirbhik-cell.github.io/Q-Mech-Sim/time-evolution/) | |
+| Spin 1/2 | [Rabi oscillations and measurement](https://nirbhik-cell.github.io/Q-Mech-Sim/spin/) | |
+| Density matrices | [relaxation and loss of coherence](https://nirbhik-cell.github.io/Q-Mech-Sim/decoherence/) | |
 
 ## Installation
 

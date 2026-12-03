@@ -49,6 +49,8 @@ The normal solver is sparse: it stores and uses only the nonzero entries, which 
 
 ## The website
 
+The interactive demos are plain JavaScript files in `docs/jekyll/assets/demos/`. They repeat a few short formulas from the Python package so that they run in the browser. To add one, write `<name>.js` there, call `QMDemo.mount("<name>", ...)` in it and set `demo="<name>"` on the page in `docs/build_site.py`.
+
 The website is built in two steps. `docs/build_site.py` turns the Markdown files into pages in `site/`. Jekyll then wraps each page in the layout from `docs/jekyll/_layouts/`, which borrows the style of nirbhik-cell.github.io, and writes the finished site to `_site/`. The first step is in Python because it also protects the maths and pairs the light and dark figures.
 
 The workflow in `.github/workflows/pages.yml` runs both steps on GitHub Actions and publishes the result. In the repository settings, set Pages to deploy from GitHub Actions.

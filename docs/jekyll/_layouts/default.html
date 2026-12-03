@@ -34,6 +34,7 @@
     <link rel="preload" href="{{ site.data.build.asset_base }}/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ site.data.build.asset_base }}/assets/css/main.css">
     <link rel="stylesheet" href="{{ site.data.build.asset_base }}/assets/vendor/katex/katex.min.css">
+    {% if page.demo != "" %}<link rel="stylesheet" href="{{ rel }}assets/demos/demos.css">{% endif %}
     <style>
       /* project-page extras that the main stylesheet does not cover */
       .page-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding: 0; margin: 1rem 0 0; font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; }
@@ -102,6 +103,10 @@
     <ul class="page-nav" aria-label="Topics">{% for item in site.data.nav %}<li><a href="{{ rel }}{% if item.slug != "" %}{{ item.slug }}/{% endif %}"{% if item.slug == page.slug %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>{% endfor %}</ul>
   </header>
   <div class="article__body">
+    {% if page.demo != "" %}<section class="demo" aria-labelledby="interactive">
+      <h2 id="interactive">Interactive</h2>
+      <div data-demo="{{ page.demo }}"><p>This demo needs JavaScript.</p></div>
+    </section>{% endif %}
 {{ content }}
   </div>
 </article>
@@ -118,5 +123,7 @@
     <script src="{{ site.data.build.asset_base }}/assets/vendor/katex/katex.min.js" defer></script>
     <script src="{{ site.data.build.asset_base }}/assets/vendor/katex/auto-render.min.js" defer></script>
     <script src="{{ site.data.build.asset_base }}/assets/js/math.js" defer></script>
+    {% if page.demo != "" %}<script src="{{ rel }}assets/demos/common.js" defer></script>
+    <script src="{{ rel }}assets/demos/{{ page.demo }}.js" defer></script>{% endif %}
   </body>
 </html>

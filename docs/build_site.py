@@ -56,6 +56,7 @@ class Page:
     lede: str
     sources: tuple[str, ...]  # Markdown files, relative to ROOT, concatenated in order
     eyebrow: str = "Computational physics · Quantum mechanics · 2026"
+    demo: str = ""  # name of a script in docs/jekyll/assets/demos/
 
 
 PAGES = [
@@ -77,6 +78,7 @@ PAGES = [
             "docs/finite_differences.md",
             "docs/results/infinite_well.md",
         ),
+        demo="infinite-well",
     ),
     Page(
         "harmonic-oscillator",
@@ -88,6 +90,7 @@ PAGES = [
             "docs/theory/harmonic_oscillator.md",
             "docs/results/harmonic_oscillator.md",
         ),
+        demo="harmonic-oscillator",
     ),
     Page(
         "finite-well",
@@ -99,6 +102,7 @@ PAGES = [
             "docs/theory/finite_well.md",
             "docs/results/finite_well.md",
         ),
+        demo="finite-well",
     ),
     Page(
         "tunnelling",
@@ -111,6 +115,7 @@ PAGES = [
             "docs/theory/tunnelling.md",
             "docs/results/tunnelling.md",
         ),
+        demo="tunnelling",
     ),
     Page(
         "time-evolution",
@@ -122,6 +127,7 @@ PAGES = [
             "docs/theory/dynamics.md",
             "docs/results/dynamics.md",
         ),
+        demo="time-evolution",
     ),
     Page(
         "spin",
@@ -133,6 +139,7 @@ PAGES = [
             "docs/theory/spin.md",
             "docs/results/spin.md",
         ),
+        demo="spin",
     ),
     Page(
         "decoherence",
@@ -144,6 +151,7 @@ PAGES = [
             "docs/theory/density.md",
             "docs/results/density.md",
         ),
+        demo="decoherence",
     ),
 ]
 
@@ -293,6 +301,8 @@ def build_page(page: Page) -> str:
     """A Jekyll page: front matter for the layout, then the rendered HTML, protected from Liquid."""
     rel = "" if page.slug == "" else "../"
     content, toc = render_markdown(load_body(page), rel)
+    # the README links to the live demos by full address; on the site those stay local
+    content = content.replace(f'href="{PROJECT_URL}', f'href="{rel}')
     front = {
         "layout": "default",
         "slug": page.slug,
@@ -301,6 +311,7 @@ def build_page(page: Page) -> str:
         "eyebrow": page.eyebrow,
         "canonical": PROJECT_URL + (page.slug + "/" if page.slug else ""),
         "toc": toc,
+        "demo": page.demo,
     }
     header = "".join(f"{key}: {json.dumps(value)}\n" for key, value in front.items())
     return f"---\n{header}---\n{{% raw %}}\n{content}\n{{% endraw %}}\n"

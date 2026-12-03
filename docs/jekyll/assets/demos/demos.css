@@ -1,0 +1,18 @@
+/* Controls and plots for the interactive demos, using the main site's colour variables. */
+.demo { margin: 0 0 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); min-width: 0; }
+.demo__controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem 1.6rem; }
+.demo__control { display: block; font: 500 0.8rem var(--font-mono); color: var(--text-dim); }
+.demo__control > span { display: flex; justify-content: space-between; gap: 0.5rem; }
+.demo__control output { color: var(--text); }
+.demo__control input { width: 100%; margin: 0.4rem 0 0; accent-color: var(--accent); }
+.demo__toggles { display: flex; flex-direction: column; justify-content: center; gap: 0.3rem; font: 500 0.8rem var(--font-mono); color: var(--text-dim); }
+.demo__toggles input { accent-color: var(--accent); }
+.demo__buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.demo__button { font: 500 0.8rem var(--font-mono); color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 2px; padding: 0.45rem 0.8rem; cursor: pointer; }
+.demo__button:hover, .demo__button:focus-visible { border-color: var(--accent); }
+.demo__readout { font: 500 0.8rem/1.6 var(--font-mono); overflow-wrap: anywhere; margin: 1rem 0 0; }
+.demo__plot { margin: 1rem 0 0; min-width: 0; }
+.demo__plot canvas { display: block; width: 100%; }
+.demo__plot figcaption { font-size: 0.9rem; color: var(--text-dim); margin-top: 0.4rem; }
+.demo__pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 0 1.2rem; }
+.demo__plot canvas:focus-visible { outline: 1px solid var(--accent); }
