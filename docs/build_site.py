@@ -45,7 +45,7 @@ REPO_NAME = "Q-Mech-Sim"
 REPO = f"https://github.com/{GITHUB_USER}/{REPO_NAME}"
 SITE = f"https://{GITHUB_USER}.github.io"
 PROJECT_URL = f"{SITE}/{REPO_NAME}/"
-TITLE = "QuantumMechanicsLab"
+TITLE = "Quantum Mechanics Simulations"
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,7 @@ PAGES = [
         "",
         "Overview",
         TITLE,
-        "Undergraduate computational physics: numerical experiments in quantum mechanics.",
+        "Numerical experiments in one-particle quantum mechanics, spin and open systems.",
         ("README.md",),
     ),
     Page(

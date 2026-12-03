@@ -1,5 +1,5 @@
 # Jekyll settings. docs/build_site.py copies this folder into site/ and adds the site addresses.
-title: QuantumMechanicsLab
+title: Quantum Mechanics Simulations
 exclude:
   - Gemfile
   - Gemfile.lock
