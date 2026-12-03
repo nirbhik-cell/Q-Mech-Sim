@@ -109,7 +109,7 @@ def plot_entanglement_decay(
     ax.set_ylabel("concurrence")
     ax.set_ylim(-0.03, 1.45)
     ax.legend(fontsize=9, loc="upper right")
-    ax.set_title("Decay of entanglement; one state loses it at a finite time")
+    ax.set_title("Concurrence under independent local noise")
     fig.tight_layout()
     return fig
 
@@ -133,6 +133,6 @@ def plot_central_spin(
     ax.set_ylabel("coherence")
     ax.set_ylim(-0.03, 1.4)
     ax.legend(ncol=3, loc="upper center", fontsize=9)
-    ax.set_title("Decoherence from tracing out a spin environment")
+    ax.set_title("Qubit coherence with a spin environment")
     fig.tight_layout()
     return fig

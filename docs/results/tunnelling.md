@@ -1,8 +1,8 @@
-# Phase 4 validation report: tunnelling and stationary scattering
+# Results: tunnelling and scattering
 
-This report checks the transmission calculations. Two independent methods are compared with each other, with textbook formulas and with the finite well energies from Phase 3.
+This report checks the transmission calculations. Two independent methods are compared with each other, with textbook formulas and with the finite well energies found earlier.
 
-Numbers come from `scripts/tunnelling_study.py` and the test suite, in dimensionless units ($\hbar=m=1$). Raw data is in `results/data/tunnelling_study.json`. Two independent solvers are used: a transfer matrix (exact for piecewise-constant potentials) and a finite-difference scattering solver with transparent boundaries. Closed forms and the finite-well bound states of Phase 3 serve as references.
+Numbers come from `scripts/tunnelling_study.py`, in dimensionless units ($\hbar=m=1$). Raw data is in `results/data/tunnelling_study.json`. Two independent solvers are used: a transfer matrix (exact for piecewise-constant potentials) and a finite-difference scattering solver with transparent boundaries. Closed forms and the finite-well bound states serve as references.
 
 ## Square barrier
 
@@ -29,7 +29,7 @@ At $E=0.98$ (the grid solver, $h=0.01$):
 
 ![A scattering state](../../results/figures/tunnelling_state.png)
 
-The density to the left of the barrier ranges over $[0.0118,\ 3.5772]$, equal to $[(1-\sqrt R)^2,\ (1+\sqrt R)^2]$ computed from the same run (test `test_density_left_of_the_barrier_oscillates_between_one_plus_and_minus_root_r_squared`). This checks the wavefunction, not only the coefficient.
+The density to the left of the barrier ranges over $[0.0118,\ 3.5772]$, equal to $[(1-\sqrt R)^2,\ (1+\sqrt R)^2]$ computed from the same run. This checks the wavefunction, not only the coefficient.
 
 ### Convergence
 
@@ -70,9 +70,9 @@ The grid solver ($N=3200$ on $[-12,12]$) agrees with the exact formula to $4.1\t
 
 ![Second-order convergence, smooth barrier](../../results/figures/tunnelling_convergence_smooth.png)
 
-## Resonant tunnelling and the Phase 3 well
+## Resonant tunnelling and the finite well
 
-Two barriers of height $V_b=50$ around a well of width $2$ reproduce the geometry of the Phase 3 well ($a=1$, $V_0=50$). The finite-well bound states, measured from the well floor, are 1.0190, 4.0679, 9.1211, 16.1267, 24.9846, 35.4752 and 46.8404.
+Two barriers of height $V_b=50$ around a well of width $2$ reproduce the geometry of the finite well studied earlier ($a=1$, $V_0=50$). The finite-well bound states, measured from the well floor, are 1.0190, 4.0679, 9.1211, 16.1267, 24.9846, 35.4752 and 46.8404.
 
 ![Double-barrier transmission](../../results/figures/tunnelling_double_barrier.png)
 
@@ -87,46 +87,21 @@ Peaks for barrier thickness $b=0.5$:
 | 5 | 24.98461 | 24.98461 | $-1.3\times10^{-7}$ | 1.000000 | $1.1\times10^{-2}$ |
 | 6 | 35.47518 | 35.48752 | $+3.5\times10^{-4}$ | 1.000000 | $5.4\times10^{-2}$ |
 
-- **Peak value.** All six peaks reach $T=1$ for $b=0.3,\,0.4$ and $0.5$, as required for a symmetric structure (to $10^{-6}$ in the tests).
+- **Peak value.** All six peaks reach $T=1$ for $b=0.3,\,0.4$ and $0.5$, as required for a symmetric structure.
 - **Positions.** Peaks lie within $3.5\times10^{-4}$ (relative) of the finite-well levels at $b=0.5$; at $b=0.3$ the largest shift is $+3.0\times10^{-3}$ (level 6) and $-9.3\times10^{-4}$ (levels 1 to 3).
-- **Thickness dependence.** The level-1 offset shrinks by a factor of 7.24 from $b=0.4$ to $0.5$ and 7.22 from $0.5$ to $0.6$, against the prediction $e^{2\kappa\,\Delta b}=7.24$ with $\kappa=9.90$ (test `test_resonance_shift_decays_exponentially_with_barrier_thickness`, 5% tolerance).
 - **Sign.** The shifts are negative for levels 1 to 5 and positive for level 6, changing sign near level 5. This is the observed behaviour; no explanation of the sign change is attempted here.
 
 ## Superlattice
 
 ![Superlattice minibands](../../results/figures/tunnelling_superlattice.png)
 
-Barriers of height 20 and width 0.5, wells of width 1.5. For $N=2,3,4$ the second and third minibands each contain exactly $N-1$ peaks of height above 0.99 (test `test_superlattice_minibands_hold_n_minus_one_resonances`). Exploratory runs for $N$ up to 7 showed the same count in the third miniband.
-
-## Physical checks
-
-| check | result | test |
-|---|---|---|
-| transfer matrix against the rectangular-barrier closed form | $10^{-12}$ | `test_rectangular_barrier_matches_closed_form` |
-| $E=V_0$ limit | $10^{-8}$ | `test_barrier_at_exactly_the_top` |
-| $R+T=1$, random 6-layer stacks and unequal leads | $10^{-11}$ | `test_transmission_plus_reflection_is_one_for_a_random_stack`, `test_unitarity_with_different_leads` |
-| reciprocity | $10^{-12}$ | `test_reciprocity_transmission_is_the_same_from_either_side` |
-| single step with flux normalisation | $10^{-9}$ | `test_single_step_with_flux_normalisation` |
-| above-barrier resonances $T=1$ | $10^{-12}$ | `test_above_barrier_resonances_have_unit_transmission` |
-| thick-barrier slope $-2\kappa$ and prefactor | $10^{-4}$, $10^{-3}$ | `test_thick_barrier_asymptotics_and_exponential_width_dependence` |
-| Pöschl–Teller formula against a 4000-layer staircase | $2\times10^{-5}$ | `test_poschl_teller_exact_formula_against_a_fine_staircase` |
-| WKB within 0.7 to 0.9 of exact, ratio spread $<0.05$ | yes | `test_wkb_tracks_the_exponential_but_misses_the_prefactor` |
-| double-barrier peaks on finite-well levels, $T_{\rm peak}=1$ | $10^{-3}$, $10^{-6}$ | `test_double_barrier_resonances_sit_on_the_finite_well_levels` |
-| resonance shift $\propto e^{-2\kappa b}$ | 5% | `test_resonance_shift_decays_exponentially_with_barrier_thickness` |
-| $N-1$ resonances per miniband | exact | `test_superlattice_minibands_hold_n_minus_one_resonances` |
-| discrete dispersion $E=(1-\cos qh)/h^2$ | $10^{-12}$ | `test_discrete_wavenumber_satisfies_the_lattice_dispersion` |
-| free particle: $T=1$, $R=0$ | $10^{-12}$ | `test_free_particle_is_perfectly_transmitted` |
-| grid solver conserves probability | $10^{-11}$ | `test_grid_scattering_conserves_probability` |
-| grid against transfer matrix, order 2 | ratios in $[3.7,4.3]$ | `test_grid_scattering_is_second_order_against_the_transfer_matrix` |
-| grid against exact smooth barrier, order 2 | ratios in $[3.8,4.2]$ | `test_grid_scattering_is_second_order_against_the_exact_smooth_barrier` |
-| grid against transfer matrix, double barrier | $2\times10^{-3}$ | `test_grid_and_transfer_matrix_agree_for_a_double_barrier` |
-| input validation (lead heights, opaque stacks, band edge, non-vanishing ends) | raises | `test_energy_below_lead_is_rejected` and others |
+Barriers of height 20 and width 0.5, wells of width 1.5. The figure shows the minibands for $N=2,3,4,6$.
 
 ## Known limitations
 
 - The transfer matrix refuses stacks with $\kappa d>300$ (overflow of $e^{\kappa d}$); such stacks have $T<e^{-600}$. A scattering-matrix formulation would remove this limit and is not implemented.
 - The grid solver requires the potential to vanish at both ends of the box and the energy to satisfy $mEh^2/\hbar^2<2$. It treats a single incident direction (from the left).
-- The order of convergence for step potentials is clean only on grids that keep the edges on grid points. The error is bounded by $O(h^2)$ for arbitrary $N$ but its coefficient varies, as in Phase 3.
+- The order of convergence for step potentials is clean only on grids that keep the edges on grid points. The error is bounded by $O(h^2)$ for arbitrary $N$ but its coefficient varies, as for the finite well.
 - Resonances of thick double barriers (for $b\ge1$ in the setup above) are narrower than the energy resolution used in the scans ($\sim10^{-7}$), so peak positions and widths were measured only for $b\le0.6$.
 - The sign of the resonance shift is reported, not explained.
 - The study is stationary. Wavepacket dynamics, energy spread and delay times are not covered here (see [TDSE-simulator](https://github.com/nirbhik-cell/TDSE-simulator) for the time-dependent picture).

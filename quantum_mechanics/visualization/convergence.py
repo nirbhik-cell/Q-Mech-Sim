@@ -16,7 +16,7 @@ def plot_error_vs_spacing(
     spacing_scale: float = 1.0,
     first_index: int = 1,
     spacing_label: str = r"grid spacing $h / L$",
-    title: str = "Second-order convergence of the finite-difference eigenvalues",
+    title: str = "Finite-difference eigenvalue error against grid spacing",
 ) -> Figure:
     """Log-log relative error vs grid spacing, with an h^2 reference line.
 
@@ -74,7 +74,7 @@ def plot_spectrum_error_profile(
     )
     ax.set_xlabel("quantum number $n$")
     ax.set_ylabel("relative energy error")
-    ax.set_title("Error grows as $n^2$: high levels need finer grids")
+    ax.set_title("Eigenvalue error against level at fixed $h$")
     ax.legend()
     ax.grid(True, which="both", alpha=0.5)
     fig.tight_layout()

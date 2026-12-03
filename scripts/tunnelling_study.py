@@ -1,4 +1,4 @@
-"""Phase 4: stationary scattering and tunnelling figures, studies and validation data.
+"""Stationary scattering and tunnelling figures, studies and validation data.
 
 Usage:  python scripts/tunnelling_study.py
 Writes PNGs (light and dark) to results/figures/ and JSON to results/data/.
@@ -48,10 +48,7 @@ def fwhm(energies: np.ndarray, t: np.ndarray) -> float:
     return float(above.max() - above.min())
 
 
-def main() -> None:
-    record: dict = {}
-
-    # 1. square barrier spectrum: exact against the grid solver (edges on grid points)
+def barrier_spectrum(record):
     barrier = LayeredPotential((A,), (V0,), x0=2.0)
     m = 100
     grid = Grid1D(0.0, 5.0, 5 * m - 1)
@@ -73,8 +70,10 @@ def main() -> None:
             np.max(np.abs(t_exact - rectangular_barrier_transmission(e_dense, V0, A)))
         ),
     }
+    return barrier
 
-    # 2. one scattering state, E just below the barrier top region (E = 0.98, V0 = 2)
+
+def scattering_state(record):
     e_state = 0.98
     big = LayeredPotential((A,), (V0,), x0=6.0)
     grid2 = Grid1D(0.0, 12.0, 12 * 100 - 1)
@@ -97,7 +96,8 @@ def main() -> None:
         "min_density_left": float(np.min(np.abs(out.wavefunction[:500]) ** 2)),
     }
 
-    # 3. exponential dependence on width
+
+def width_dependence(record):
     v_b, e_b = 5.0, 1.0
     kappa = float(np.sqrt(2 * (v_b - e_b)))
     widths = np.linspace(0.5, 3.5, 13)
@@ -105,8 +105,10 @@ def main() -> None:
     save_both(lambda t: plot_tunnelling_width(widths, log_t, kappa, t), "tunnelling_width", FIGURES)
     slope = float(np.polyfit(widths[widths >= 2.0], log_t[widths >= 2.0], 1)[0])
     record["width_dependence"] = {"slope": slope, "minus_two_kappa": -2 * kappa}
+    return kappa, slope
 
-    # 4. double barrier against the Phase 3 finite well (V_b = 50, well width 2)
+
+def double_barrier_resonances(record):
     fw = FiniteSquareWell(half_width=1.0, depth=50.0)
     levels = fw.analytic_energies(6) + 50.0
     thick = (0.3, 0.4, 0.5)
@@ -151,13 +153,16 @@ def main() -> None:
         FIGURES,
     )
     record["double_barrier"] = resonance_record
+    return resonance_record
 
-    # 5. superlattice minibands
+
+def superlattice_minibands():
     e_sl = np.linspace(0.005, 19.995, 400000)
     sl_curves = {n: transmission(e_sl, superlattice(n, 20.0, 0.5, 1.5)) for n in (2, 3, 4, 6)}
     save_both(lambda t: plot_superlattice(e_sl, sl_curves, t), "tunnelling_superlattice", FIGURES)
 
-    # 6. smooth barrier: exact (Landau-Lifshitz), grid solver, WKB
+
+def smooth_barrier(record):
     v_pt, alpha = 5.0, 1.0
     xs = np.linspace(-15, 15, 60001)
     vs = v_pt / np.cosh(alpha * xs) ** 2
@@ -185,8 +190,10 @@ def main() -> None:
             np.max(np.abs(t_g - poschl_teller_transmission(e_g, v_pt, alpha)))
         ),
     }
+    return alpha, v_pt
 
-    # 7. convergence of the grid solver
+
+def grid_convergence(alpha, barrier, record, v_pt):
     sq_e = np.array([0.98, 1.5, 3.0])
     sq_ref = transmission(sq_e, barrier)
     hs_sq, err_sq = [], []
@@ -233,8 +240,10 @@ def main() -> None:
         "square": {"h": hs.tolist(), "max_error": err_sq, "order": order_sq},
         "smooth": {"h": hs_p.tolist(), "max_error": err_pt, "order": order_pt},
     }
+    return order_pt, order_sq
 
-    # printed summary
+
+def print_summary(kappa, order_pt, order_sq, record, resonance_record, slope):
     sq = record["square_spectrum"]
     print(
         f"square barrier, h={sq['h']}: "
@@ -266,6 +275,17 @@ def main() -> None:
     )
     print(f"convergence orders: square {order_sq:.3f}, smooth {order_pt:.3f}")
 
+
+def main() -> None:
+    record: dict = {}
+    barrier = barrier_spectrum(record)
+    scattering_state(record)
+    kappa, slope = width_dependence(record)
+    resonance_record = double_barrier_resonances(record)
+    superlattice_minibands()
+    alpha, v_pt = smooth_barrier(record)
+    order_pt, order_sq = grid_convergence(alpha, barrier, record, v_pt)
+    print_summary(kappa, order_pt, order_sq, record, resonance_record, slope)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "tunnelling_study.json").write_text(json.dumps(record, indent=2))
 

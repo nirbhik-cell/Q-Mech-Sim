@@ -1,4 +1,4 @@
-"""Phase 5: time evolution, propagator comparison, figures and validation data.
+"""Time evolution, propagator comparison, figures and validation data.
 
 Usage:  python scripts/dynamics_study.py
 Writes PNGs (light and dark) to results/figures/ and JSON to results/data/dynamics_study.json.
@@ -55,10 +55,7 @@ def normalised(psi: np.ndarray, h: float) -> np.ndarray:
     return psi / np.sqrt(np.sum(np.abs(psi) ** 2) * h)
 
 
-def main() -> None:
-    record: dict = {}
-
-    # ------------------------------------------------------------------ free packet
+def free_packet(record):
     grid = Grid1D(-30.0, 30.0, 1999)
     x, h = grid.x, grid.spacing
     x0, sigma, k0 = -5.0, 1.0, 2.0
@@ -95,8 +92,10 @@ def main() -> None:
         "spatial_order": fitted_order(hs, es),
     }
     print("free packet: spatial errors", es, "ratios", es[:-1] / es[1:])
+    return g
 
-    # --------------------------------------------- temporal convergence (coherent state)
+
+def temporal_convergence(record):
     g = Grid1D(-10.0, 10.0, 99)
     gx, gh = g.x, g.spacing
     v_ho = 0.5 * gx**2
@@ -134,8 +133,10 @@ def main() -> None:
     }
     for name in errors:
         print("temporal", name, orders[name], errors[name])
+    return g, p_ho, period, schemes, v_ho
 
-    # ----------------------------------------------------- conservation over many periods
+
+def conservation(period, record):
     n_periods = 20
     t_total = n_periods * period
     dt_c = period / 600.0
@@ -172,8 +173,10 @@ def main() -> None:
     }
     print("conservation: norm drift", record["conservation"]["norm_drift"])
     print("conservation: energy drift", record["conservation"]["energy_drift"])
+    return gc, pc, vc
 
-    # split-operator energy oscillation against dt
+
+def split_operator_energy(gc, pc, period, record, vc):
     devs, amps, split_times = {}, {}, {}
     for n in (30, 60, 120, 240):
         d = period / n
@@ -194,7 +197,8 @@ def main() -> None:
     }
     print("split-operator energy amplitude", amps, record["split_operator_energy"]["slope"])
 
-    # ------------------------------------------------------------------------ stability
+
+def stability(g, p_ho, record, schemes, v_ho):
     ratios = np.array([0.25, 0.5, 0.75, 0.9, 0.99, 1.01, 1.1, 1.25, 1.5, 2.0, 4.0, 8.0])
     t_stab = 20.0
     final: dict[str, list[float]] = {k: [] for k in ("RK4", "Crank-Nicolson", "split operator")}
@@ -217,13 +221,14 @@ def main() -> None:
     }
     print("stability", {k: v[:8] for k, v in final.items()})
 
-    # ------------------------------------------------------------------------ revival
+
+def revival(record):
     length = 1.0
     t_rev = well_revival_time(length)
     gw = Grid1D(0.0, length, 1599)
     wx, wh = gw.x, gw.spacing
     pw = gaussian_wavepacket(wx, 0.5, 0.07, 15.0, spacing=wh)
-    spw = SpectralPropagator(gw, np.zeros(gw.n_points)) if gw.n_points <= 6000 else None
+    spw = SpectralPropagator(gw, np.zeros(gw.n_points))
     ts = np.linspace(0.0, 1.0, 801) * t_rev
     states = np.array([spw.step(pw, 0.0, t) for t in ts])
     density = np.abs(states) ** 2
@@ -255,7 +260,8 @@ def main() -> None:
     print("revival infidelity", rinf, "ratios", rinf[:-1] / rinf[1:])
     print("half-revival mirror fidelity", fidelity(mirror, half, wh))
 
-    # --------------------------------------------------------------- driven oscillator
+
+def driven_oscillator(record):
     gd = Grid1D(-14.0, 14.0, 299)
     dx, dh = gd.x, gd.spacing
     f0, drive = 0.5, 1.0
@@ -327,7 +333,8 @@ def main() -> None:
         record["driven_oscillator"]["reference_max_x_difference_to_classical"],
     )
 
-    # ---------------------------------------------------------------------------- cost
+
+def step_cost(record):
     sizes = np.array([250, 500, 1000, 2000, 4000])
     seconds: dict[str, list[float]] = {
         k: [] for k in ("spectral", "Crank-Nicolson", "split operator", "RK4")
@@ -359,6 +366,17 @@ def main() -> None:
     record["cost"] = {"n_points": sizes.tolist(), "seconds_per_step": seconds}
     print("cost", seconds)
 
+
+def main() -> None:
+    record: dict = {}
+    g = free_packet(record)
+    g, p_ho, period, schemes, v_ho = temporal_convergence(record)
+    gc, pc, vc = conservation(period, record)
+    split_operator_energy(gc, pc, period, record, vc)
+    stability(g, p_ho, record, schemes, v_ho)
+    revival(record)
+    driven_oscillator(record)
+    step_cost(record)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "dynamics_study.json").write_text(json.dumps(record, indent=2))
     print("wrote figures and results/data/dynamics_study.json")

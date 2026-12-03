@@ -63,86 +63,86 @@ PAGES = [
         "",
         "Overview",
         TITLE,
-        "Quantum mechanics solved numerically, with every result checked against a known answer.",
+        "Undergraduate computational physics: numerical experiments in quantum mechanics.",
         ("README.md",),
     ),
     Page(
         "infinite-well",
-        "Phase 1: infinite well",
-        "Phase 1: the infinite square well",
-        "Theory, numerical method and validation for a particle in a box, solved by finite "
+        "Infinite well",
+        "The infinite square well",
+        "Theory, numerical method and results for a particle in a box, solved by finite "
         "differences and compared with the exact eigenvalues and eigenfunctions.",
         (
             "docs/theory/infinite_well.md",
-            "docs/numerical_methods/finite_differences.md",
-            "docs/validation/phase1.md",
+            "docs/finite_differences.md",
+            "docs/results/infinite_well.md",
         ),
     ),
     Page(
         "harmonic-oscillator",
-        "Phase 2: harmonic oscillator",
-        "Phase 2: the quantum harmonic oscillator",
+        "Harmonic oscillator",
+        "The quantum harmonic oscillator",
         "Zero-point energy, the equally spaced ladder, the Hermite eigenfunctions and the contrast "
         "with a classical oscillator, solved numerically and checked against exact results.",
         (
             "docs/theory/harmonic_oscillator.md",
-            "docs/validation/phase2.md",
+            "docs/results/harmonic_oscillator.md",
         ),
     ),
     Page(
         "finite-well",
-        "Phase 3: finite well",
-        "Phase 3: the finite square well",
+        "Finite well",
+        "The finite square well",
         "Bound states from the matching conditions and from the sparse Hamiltonian, penetration "
         "into the forbidden region, and the limits to the infinite well and the delta function.",
         (
             "docs/theory/finite_well.md",
-            "docs/validation/phase3.md",
+            "docs/results/finite_well.md",
         ),
     ),
     Page(
         "tunnelling",
-        "Phase 4: tunnelling",
-        "Phase 4: tunnelling and stationary scattering",
+        "Tunnelling",
+        "Tunnelling and scattering",
         "Transmission through barriers by a transfer matrix and by a finite-difference solver "
         "with transparent boundaries, resonant tunnelling in a double barrier, and superlattice "
         "minibands.",
         (
             "docs/theory/tunnelling.md",
-            "docs/validation/phase4.md",
+            "docs/results/tunnelling.md",
         ),
     ),
     Page(
         "time-evolution",
-        "Phase 5: time evolution",
-        "Phase 5: time evolution and propagators",
+        "Time evolution",
+        "Time evolution",
         "Spectral, Crank-Nicolson, split-operator and RK4 propagators compared on order in the "
         "time step, conservation of norm and energy, stability and cost, against exact solutions.",
         (
             "docs/theory/dynamics.md",
-            "docs/validation/phase5.md",
+            "docs/results/dynamics.md",
         ),
     ),
     Page(
         "spin",
-        "Phase 6: spin-1/2",
-        "Phase 6: spin-1/2 systems",
+        "Spin 1/2",
+        "Spin 1/2",
         "Pauli algebra, the Bloch sphere, Stern-Gerlach measurement, Larmor precession, Rabi "
         "oscillations and the sign of a spinor under a 2 pi rotation.",
         (
             "docs/theory/spin.md",
-            "docs/validation/phase6.md",
+            "docs/results/spin.md",
         ),
     ),
     Page(
         "decoherence",
-        "Phase 7: decoherence",
-        "Phase 7: density matrices and decoherence",
+        "Decoherence",
+        "Density matrices and decoherence",
         "Mixed states, partial trace and entanglement, quantum channels, the Lindblad equation and "
         "the loss of coherence from tracing out a spin environment.",
         (
             "docs/theory/density.md",
-            "docs/validation/phase7.md",
+            "docs/results/density.md",
         ),
     ),
 ]
@@ -150,22 +150,20 @@ PAGES = [
 # Repository Markdown files that have a page of their own on the site.
 DOC_TO_SLUG = {
     "docs/theory/spin.md": "spin",
-    "docs/validation/phase6.md": "spin#phase-6-validation-report-spin-12",
+    "docs/results/spin.md": "spin#results-spin-12",
     "docs/theory/density.md": "decoherence",
-    "docs/validation/phase7.md": (
-        "decoherence#phase-7-validation-report-density-matrices-and-decoherence"
-    ),
+    "docs/results/density.md": ("decoherence#results-density-matrices-and-decoherence"),
     "docs/theory/dynamics.md": "time-evolution",
-    "docs/validation/phase5.md": "time-evolution#phase-5-validation-report-time-evolution-and-propagators",
+    "docs/results/dynamics.md": "time-evolution#results-time-evolution",
     "docs/theory/tunnelling.md": "tunnelling",
-    "docs/validation/phase4.md": "tunnelling#phase-4-validation-report-tunnelling-and-stationary-scattering",
+    "docs/results/tunnelling.md": "tunnelling#results-tunnelling-and-scattering",
     "docs/theory/finite_well.md": "finite-well",
-    "docs/validation/phase3.md": "finite-well#phase-3-validation-report-finite-square-well",
+    "docs/results/finite_well.md": "finite-well#results-finite-square-well",
     "docs/theory/harmonic_oscillator.md": "harmonic-oscillator",
-    "docs/validation/phase2.md": "harmonic-oscillator#phase-2-validation-report-harmonic-oscillator",
+    "docs/results/harmonic_oscillator.md": "harmonic-oscillator#results-harmonic-oscillator",
     "docs/theory/infinite_well.md": "infinite-well",
-    "docs/numerical_methods/finite_differences.md": "infinite-well#finite-differences-sparse-matrices-and-eigensolvers",
-    "docs/validation/phase1.md": "infinite-well#phase-1-validation-report-infinite-square-well",
+    "docs/finite_differences.md": "infinite-well#finite-differences-sparse-matrices-and-eigensolvers",
+    "docs/results/infinite_well.md": "infinite-well#results-infinite-square-well",
 }
 
 MATH = re.compile(
@@ -327,7 +325,7 @@ def main() -> None:
         target = OUT / page.slug / "index.html" if page.slug else OUT / "index.html"
         write(target, build_page(page))
         print("wrote", target.relative_to(ROOT))
-    nav = [{"slug": p.slug, "label": p.nav_label} for p in PAGES]
+    nav = [{"slug": p.slug, "label": p.nav_label} for p in PAGES if p.slug]
     write(OUT / "_data" / "nav.json", json.dumps(nav, indent=2))
     write(OUT / "_data" / "build.json", json.dumps({"asset_base": BASE}))
     write(OUT / "_config.yml", config())

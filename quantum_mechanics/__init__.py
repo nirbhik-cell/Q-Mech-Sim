@@ -1,4 +1,4 @@
-"""QuantumMechanicsLab: quantum mechanics solved numerically and checked against exact results."""
+"""Numerical experiments in quantum mechanics."""
 
 from quantum_mechanics.units import DIMENSIONLESS, UnitSystem, si
 

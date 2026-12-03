@@ -1,8 +1,8 @@
-# Phase 7 validation report: density matrices and decoherence
+# Results: density matrices and decoherence
 
 This report checks the density matrix calculations against exact formulas for noise, relaxation, entanglement and decoherence.
 
-Numbers come from `scripts/decoherence_study.py` and `tests/test_density.py`. Raw data is in `results/data/decoherence_study.json`. Units are $\hbar=1$.
+Numbers come from `scripts/decoherence_study.py`. Raw data is in `results/data/decoherence_study.json`. Units are $\hbar=1$.
 
 ## Channels
 
@@ -57,10 +57,6 @@ Couplings drawn uniformly from $[0.2,1.0]$ with a fixed seed. The partial trace 
 | mean coherence magnitude for $4<t\le12$ | 0.636 | 0.269 | 0.100 | 0.0105 |
 
 For $N=12$ and $t\le0.5$ the Gaussian short-time form is within $7.9\times10^{-3}$. With $N=1$ the coherence returns completely.
-
-## Test coverage
-
-`tests/test_density.py` checks the defining properties of density matrices and each way they can fail, purity and entropy bounds, fidelity and trace distance, partial traces of product and random states, concurrence, complete positivity and Bloch maps of the channels, the failure of complete positivity for the transpose, vectorisation, the unitary limit, positivity of Lindblad evolution with random generators, agreement with the Bloch equations and a general ODE solver, thermal populations, the damped Rabi and concurrence closed forms, the environment product formula and input validation.
 
 ## Known limitations
 

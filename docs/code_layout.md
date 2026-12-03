@@ -5,7 +5,7 @@ quantum_mechanics/
   constants.py, units.py    physical constants; dimensionless or SI units
   numerical/                grids, finite differences, Hamiltonian, eigenvalue solvers, convergence
   systems/                  a shared base class and one module for each bound system
-  observables/              averages, position, momentum, uncertainty
+  observables.py            averages, position, momentum, uncertainty
   scattering/               transfer matrices, exact formulas, grid scattering
   dynamics/                 time stepping methods and exact solutions to compare with
   spin/                     spin 1/2: Pauli matrices, Bloch sphere, measurement, precession

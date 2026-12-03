@@ -1,4 +1,4 @@
-"""Phase 7: density matrices, channels and decoherence: figures, studies and validation data.
+"""Density matrices, channels and decoherence: figures, studies and validation data.
 
 Usage:  python scripts/decoherence_study.py
 Writes PNGs (light and dark) to results/figures/ and JSON to results/data/decoherence_study.json.
@@ -60,11 +60,7 @@ def local_noise(rho: np.ndarray, channel) -> np.ndarray:
     return channel.acting_on(1, [2, 2]).apply(channel.acting_on(0, [2, 2]).apply(rho))
 
 
-def main() -> None:
-    record: dict = {}
-    plus = np.array([1.0, 1.0]) / np.sqrt(2.0)
-
-    # ---------------------------------------------------------------------- channels
+def channels(record):
     channels = [
         ("dephasing, p = 0.25", dephasing(0.25)),
         ("bit flip, p = 0.25", bit_flip(0.25)),
@@ -90,7 +86,8 @@ def main() -> None:
     record["channels"] = checks
     print("channels", checks)
 
-    # ------------------------------------------------------- relaxation with precession
+
+def relaxation(plus, record):
     omega, t1, t2, s_eq = 2.0, 6.0, 4.0, -0.6
     ham = 0.5 * omega * SZ
     sup = lindbladian(ham, relaxation_jumps(t1, t2, s_eq))
@@ -136,7 +133,8 @@ def main() -> None:
     }
     print("relaxation", record["relaxation"])
 
-    # thermal steady state: rates down = G (n + 1), up = G n
+
+def thermal_state(record):
     temps = np.array([0.2, 0.5, 1.0, 2.0, 5.0])  # in units of hbar omega / k_B
     thermal = []
     for kt in temps:
@@ -156,7 +154,8 @@ def main() -> None:
     record["thermal"] = thermal
     print("thermal", thermal)
 
-    # ------------------------------------------------------------------- damped Rabi
+
+def damped_rabi(record):
     omega1 = 1.0
     t_r = np.linspace(0.0, 20.0, 401)
     curves, rabi_err = [], 0.0
@@ -171,7 +170,8 @@ def main() -> None:
     record["damped_rabi"] = {"max_error": rabi_err}
     print("damped rabi", rabi_err)
 
-    # ----------------------------------------------------------- entanglement decay
+
+def entanglement_decay(record):
     gt = np.linspace(0.0, 2.0, 121)
     phi = density_matrix(bell_state(0))
     psi = density_matrix(bell_state(2))
@@ -215,7 +215,8 @@ def main() -> None:
     }
     print("entanglement", record["entanglement"])
 
-    # ---------------------------------------------------------------- central spin
+
+def central_spin(plus, record):
     t_c = np.linspace(0.0, 12.0, 241)
     couplings_all = np.random.default_rng(11).uniform(0.2, 1.0, size=12)
     series_c, errs, pur_c = [], [], []
@@ -250,6 +251,16 @@ def main() -> None:
     }
     print("central spin", record["central_spin"])
 
+
+def main() -> None:
+    record: dict = {}
+    plus = np.array([1.0, 1.0]) / np.sqrt(2.0)
+    channels(record)
+    relaxation(plus, record)
+    thermal_state(record)
+    damped_rabi(record)
+    entanglement_decay(record)
+    central_spin(plus, record)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "decoherence_study.json").write_text(json.dumps(record, indent=2))
     print("wrote figures and results/data/decoherence_study.json")

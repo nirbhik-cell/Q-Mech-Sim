@@ -7,6 +7,7 @@ Writes results/data/infinite_well_convergence.json and the convergence figures.
 from __future__ import annotations
 
 import json
+import time
 from pathlib import Path
 
 import numpy as np
@@ -63,8 +64,6 @@ def main() -> None:
 
     # dense vs sparse timing on a modest grid (illustrates why the Hamiltonian is kept sparse)
     timing = {}
-    import time
-
     for n in (200, 400, 800, 1600):
         row = {}
         for method in ("sparse", "dense"):

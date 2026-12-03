@@ -1,8 +1,8 @@
-# Phase 2 validation report: harmonic oscillator
+# Results: harmonic oscillator
 
 This report compares the computed harmonic oscillator with its exact solution, then looks at the uncertainty relation and at how the quantum particle differs from a classical one.
 
-Numbers come from `scripts/oscillator_study.py` and the test suite, in dimensionless units ($\hbar=m=\omega=1$, so $\ell=1$ and $E_n=n+\tfrac12$). Grid: box $[-10\ell,10\ell]$, $N=2000$ interior points, $h=0.01$. Raw data is in `results/data/oscillator_study.json`.
+Numbers come from `scripts/oscillator_study.py`, in dimensionless units ($\hbar=m=\omega=1$, so $\ell=1$ and $E_n=n+\tfrac12$). Grid: box $[-10\ell,10\ell]$, $N=2000$ interior points, $h=0.01$. Raw data is in `results/data/oscillator_study.json`.
 
 ## Eigenfunctions and levels
 
@@ -64,23 +64,7 @@ Probability of finding the particle outside the classical turning points $|x|>A_
 |---|---|---|---|---|---|---|---|
 | forbidden probability | 0.1573 | 0.1116 | 0.0951 | 0.0740 | 0.0601 | 0.0484 | 0.0386 |
 
-The ground-state value equals $\operatorname{erfc}(1)=0.1573$ to $10^{-4}$. The decline is slow, about $n^{-1/3}$ (0.0601 to 0.0386 over a factor 4 in $n$ against $4^{-1/3}=0.63$ predicted; observed ratio 0.64). The coarse-grained density at $n=30$ agrees with the classical density to within 8% away from the turning points (test `test_coarse_grained_quantum_density_approaches_classical`).
-
-## Physical checks
-
-| check | result | test |
-|---|---|---|
-| Hermite recurrence against `scipy.special.eval_hermite`, $n\le8$ | $<10^{-12}$ | `test_recurrence_matches_hermite_polynomial_formula` |
-| analytic states orthonormal | $<10^{-10}$ | `test_analytic_states_orthonormal` |
-| numerical states orthonormal | $<10^{-10}$ | `test_orthonormality_and_normalisation` |
-| parity $\psi_n(-x)=(-1)^n\psi_n(x)$ | $<10^{-8}$ | `test_parity_of_eigenfunctions` |
-| $\langle x\rangle=\langle p\rangle=0$ | $<10^{-9}$ | `test_mean_position_and_momentum_vanish` |
-| virial $\langle V\rangle=E_n/2$, $n\le7$ | $10^{-4}$ relative | `test_virial_theorem_kinetic_equals_potential` |
-| $\langle H\rangle=E_n$ | $10^{-9}$ relative | `test_energy_expectation_equals_eigenvalue` |
-| leading error coefficient $h^2(2n^2+2n+1)/(32(n+\frac12))$, $n\le5$ | 2% | `test_error_coefficient_all_levels` |
-| box truncation: $a=10\ell$ vs $1.5\ell$ | $E_0=0.5$ vs $>0.6$ | `test_box_truncation_is_negligible_but_visible_when_box_is_small` |
-| forbidden probability falls with $n$, $P_0=\operatorname{erfc}(1)$ | yes | `test_correspondence_principle_forbidden_probability_falls_with_n` |
-| SI: $\omega=10^{15}\,\mathrm{s^{-1}}$, electron | $E_0=0.3291$ eV, gap $0.6582$ eV, $\ell=0.340$ nm | `test_si_units_electron_at_1e15_rad_per_s` |
+The ground-state value equals $\operatorname{erfc}(1)=0.1573$ to $10^{-4}$. The decline is slow, about $n^{-1/3}$ (0.0601 to 0.0386 over a factor 4 in $n$ against $4^{-1/3}=0.63$ predicted; observed ratio 0.64).
 
 ## Known limitations
 

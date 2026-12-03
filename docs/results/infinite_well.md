@@ -1,8 +1,8 @@
-# Phase 1 validation report: infinite square well
+# Results: infinite square well
 
 This report shows how closely the computer reproduces the particle in a box, where every answer is known exactly. It covers the wavefunctions, the energies, how the error shrinks as the grid is refined, basic physical checks and speed.
 
-Every number here comes from `scripts/generate_figures.py`, `scripts/run_convergence.py` and the test suite (`pytest`), run in dimensionless units ($\hbar=m=L=1$). Raw data is in `results/data/`.
+Every number here comes from `scripts/generate_figures.py`, `scripts/run_convergence.py`, run in dimensionless units ($\hbar=m=L=1$). Raw data is in `results/data/`.
 
 ## Eigenfunctions and densities
 
@@ -28,7 +28,7 @@ Grid: $N=500$ interior points, $h=1.996\times10^{-3}$.
 
 ![Potential, energy levels and wavefunctions](../../results/figures/infinite_well_levels.png)
 
-Level spacings $(E_{n+1}-E_n)/E_1$ are $3,5,7,9$ to within $2\times10^{-3}$ at $N=1500$ (test `test_energy_level_spacing_grows_as_odd_integers`).
+Level spacings $(E_{n+1}-E_n)/E_1$ are $3,5,7,9$ to within $2\times10^{-3}$ at $N=1500$.
 
 ## Convergence
 
@@ -45,22 +45,6 @@ The leading error coefficient was checked along with the exponent: $1-E^{(h)}_n/
 ![Error against level index at fixed grid](../../results/figures/infinite_well_error_vs_level.png)
 
 At $N=400$ the error of level 40 is $(40\pi h/L)^2/12\approx 0.8\%$ against $5\times10^{-6}$ for the ground state. Resolving high levels needs finer grids.
-
-## Physical checks
-
-| check | result | test |
-|---|---|---|
-| Hamiltonian Hermitian | defect 0 (real symmetric, tridiagonal) | `test_hamiltonian_is_sparse_tridiagonal_hermitian` |
-| eigenvalues real, ascending, positive | yes | `test_eigenvalues_real_sorted_positive` |
-| solver vs exact discrete spectrum | $<10^{-11}$ relative | `test_solver_reproduces_discrete_spectrum_to_rounding` |
-| normalisation $\sum\lvert\psi\rvert^2h$ | $1\pm2\times10^{-16}$ | `test_numerical_states_normalised` |
-| orthonormality $\max\lvert\langle m\vert n\rangle-\delta_{mn}\rvert$ | $4\times10^{-16}$ | `test_eigenvectors_orthonormal` |
-| sparse and dense solvers agree | $<10^{-10}$ relative | `test_sparse_and_dense_agree` |
-| $\langle x\rangle=L/2$, $\langle p\rangle=0$ | $<10^{-9}$ | `test_mean_position_is_box_centre`, `test_mean_momentum_zero_for_real_eigenstates` |
-| $\langle H\rangle=E_n$, $\langle p^2\rangle=2mE_n$ | $10^{-9}$ relative | `test_energy_expectation_equals_eigenvalue` |
-| $\Delta x$, $\Delta p$ vs exact | $<10^{-5}$ relative at $N=2000$ | `test_uncertainties_match_exact_values` |
-| $\Delta x\Delta p\ge\hbar/2$ | 1.136, 3.341, 5.254, 7.116, 8.958 (in units of $\hbar/2$) | `test_heisenberg_inequality_holds` |
-| SI units: 1 nm well, electron | $E_1=0.376$ eV | `test_si_units_energies_in_joules` |
 
 ## Performance
 
@@ -79,8 +63,8 @@ Sparse solve time grows about linearly in $N$ (0.0017 s at $N=200$ to 0.084 s at
 
 ## Known limitations
 
-- The infinite well is the best case for finite differences: the eigenvectors are sampled sines, so no cancellation of boundary errors or non-smooth potentials is tested here. The oscillator, finite well and tunnelling reports test smooth and jumping potentials.
+- The infinite well is the best case for finite differences: the eigenvectors are sampled sines, so no cancellation of boundary errors or non-smooth potentials is probed here. The oscillator, finite well and tunnelling reports cover smooth and jumping potentials.
 - Error grows as $n^2$, so the quoted accuracies apply to the lowest levels only.
 - Only second-order differences are implemented. Higher-order stencils or spectral methods would reach a given accuracy with fewer points.
-- The tests check the lowest few levels; no check of the full spectrum is made.
-- Degenerate spectra are not exercised in 1D bound states and are not tested.
+- Only the lowest few levels are compared; no check of the full spectrum is made.
+- Degenerate spectra are not exercised in 1D bound states and are not examined.

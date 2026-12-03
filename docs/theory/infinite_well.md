@@ -35,11 +35,11 @@ so
 $$\Delta x=L\sqrt{\frac1{12}-\frac1{2n^2\pi^2}},\qquad \Delta p=\frac{n\pi\hbar}{L},\qquad
 \frac{\Delta x\,\Delta p}{\hbar/2}=n\pi\sqrt{\frac13-\frac2{n^2\pi^2}}.$$
 
-For $n=1$ this is $\sqrt{\pi^2/3-2}\approx1.136$, above the Heisenberg bound of 1, and it grows with $n$. The well is not a minimum-uncertainty system. The harmonic oscillator ground state, in Phase 2, is.
+For $n=1$ this is $\sqrt{\pi^2/3-2}\approx1.136$, above the Heisenberg bound of 1, and it grows with $n$. The well is not a minimum-uncertainty system. The harmonic oscillator ground state is.
 
 ## Dimensionless units
 
-To keep numbers near 1, we choose units in which the constants disappear. The numerical work uses $\hbar=m=1$ and $L=1$. Then $E_n=n^2\pi^2/2$, so $E_1\approx4.9348$. Energies in figures are quoted in units of $E_1$ and lengths in units of $L$. In SI units an electron in a 1 nm well has $E_1=0.376$ eV, which the test suite reproduces.
+To keep numbers near 1, we choose units in which the constants disappear. The numerical work uses $\hbar=m=1$ and $L=1$. Then $E_n=n^2\pi^2/2$, so $E_1\approx4.9348$. Energies in figures are quoted in units of $E_1$ and lengths in units of $L$. In SI units an electron in a 1 nm well has $E_1=0.376$ eV.
 
 ## Reading list
 

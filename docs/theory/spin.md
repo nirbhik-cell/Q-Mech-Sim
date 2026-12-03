@@ -73,6 +73,6 @@ The norm is conserved to rounding at any step; the step controls only the accura
 
 ## Limitations
 
-One spin only, no relaxation, noise or coupling to other degrees of freedom (Phase 7), no multi-spin entanglement, and a classical (prescribed) field.
+One spin only, no relaxation, noise or coupling to other degrees of freedom (see the density matrix notes), no multi-spin entanglement, and a classical (prescribed) field.
 
 ![Bloch sphere](../../results/figures/spin_bloch_larmor.png)

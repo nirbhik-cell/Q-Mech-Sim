@@ -78,8 +78,7 @@ class HarmonicOscillator(QuantumSystem1D):
             \psi_{k+1} = \sqrt{\tfrac{2}{k+1}}\,\xi\,\psi_k - \sqrt{\tfrac{k}{k+1}}\,\psi_{k-1}.
 
         This equals the Hermite-polynomial form but never forms ``H_n`` or ``n!`` separately, so it
-        does not overflow at large ``n``. It is checked against ``scipy.special.eval_hermite`` in
-        the tests.
+        does not overflow at large ``n``.
         """
         if n < 0:
             raise ValueError("n must be >= 0")

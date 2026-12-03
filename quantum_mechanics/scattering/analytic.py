@@ -77,8 +77,7 @@ def poschl_teller_transmission(
         T = \frac{\sinh^2(\pi k/\alpha)}
                  {\sinh^2(\pi k/\alpha) + \cos^2\!\big(\tfrac{\pi}{2}\sqrt{1-s}\big)}\ (s<1).
 
-    This is the smooth-barrier reference with no staircase or grid involved. It is checked here
-    against the independent transfer-matrix solver.
+    This is the smooth-barrier reference with no staircase or grid involved.
     """
     e = np.atleast_1d(np.asarray(energy, dtype=float))
     k = np.sqrt(2.0 * units.mass * e) / units.hbar

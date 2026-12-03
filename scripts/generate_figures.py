@@ -1,4 +1,4 @@
-"""Generate the Phase 1 eigenfunction, density and energy figures plus validation data.
+"""Generate the infinite well eigenfunction, density and energy figures plus validation data.
 
 Usage:  python scripts/generate_figures.py
 Writes PNGs (light and dark) to results/figures/ and results/data/infinite_well_spectrum.json.

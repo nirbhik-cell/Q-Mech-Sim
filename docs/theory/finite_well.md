@@ -72,13 +72,13 @@ the binding energy of a delta potential $-2aV_0\,\delta(x)$ with the same area.
 
 $$\frac{\partial E_n}{\partial V_0}=-P_n(\text{inside})=-(1-P_n(\text{outside})).$$
 
-This ties the energies (from the roots) to the probabilities (from the normalisation integral) and tests both at once.
+This ties the energies (from the roots) to the probabilities (from the normalisation integral) and checks both at once.
 
 ## Numerical method
 
-The Hamiltonian is the same sparse tridiagonal matrix as in the earlier phases, on a Dirichlet box $[-X,X]$. Two choices are specific to the finite well.
+The Hamiltonian is the same sparse tridiagonal matrix as for the infinite well and the oscillator, on a Dirichlet box $[-X,X]$. Two choices are specific to the finite well.
 
-**The box.** A bound state decays like $e^{-\kappa|x|}$, so the box changes its energy by roughly $e^{-2\kappa(X-a)}$. The default is $X=a+12/\kappa_{\min}$ from the most weakly bound state, which puts the amplitude at the wall at $e^{-12}$ (so $e^{-24}$ in the probability), clipped to $[3a,40a]$. The clip is a safeguard against a state at the threshold requiring an unbounded box; a state weak enough to hit it would be perturbed by the wall.
+**The box.** A bound state decays like $e^{-\kappa|x|}$, so the box changes its energy by roughly $e^{-2\kappa(X-a)}$. The default is $X=a+12/\kappa_{\min}$ from the most weakly bound state, which puts the amplitude at the wall at $e^{-12}$ (so $e^{-24}$ in the probability), clipped to $[3a,40a]$. The clip is a safeguard against a state at the threshold requiring an unbounded box; a state weak enough to hit it is distorted by the wall, its energy can be badly wrong, and `solve` issues a warning.
 
 **The step.** The potential is discontinuous, so how it is sampled matters. Sampling $V$ at the grid points gives an error that is first order and irregular, depending on where the edge falls between points. The code instead uses the **cell average**
 

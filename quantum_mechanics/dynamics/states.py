@@ -4,15 +4,12 @@ from __future__ import annotations
 
 import numpy as np
 
-from quantum_mechanics.units import DIMENSIONLESS, UnitSystem
-
 
 def gaussian_wavepacket(
     x: np.ndarray,
     x0: float,
     sigma: float,
     k0: float = 0.0,
-    units: UnitSystem = DIMENSIONLESS,
     spacing: float | None = None,
 ) -> np.ndarray:
     r"""Gaussian packet with position spread ``sigma`` and mean wavenumber ``k0``.
@@ -27,7 +24,6 @@ def gaussian_wavepacket(
     """
     if sigma <= 0:
         raise ValueError("sigma must be positive")
-    del units  # the packet is defined by wavenumber, so hbar and m do not enter
     y = np.asarray(x, dtype=float) - x0
     psi = (2.0 * np.pi * sigma**2) ** -0.25 * np.exp(-(y**2) / (4.0 * sigma**2) + 1j * k0 * y)
     if spacing is not None:

@@ -1,4 +1,4 @@
-"""Phase 2: harmonic oscillator figures, convergence study and validation data.
+"""Harmonic oscillator figures, convergence study and validation data.
 
 Usage:  python scripts/oscillator_study.py
 Writes PNGs (light and dark) to results/figures/ and JSON to results/data/.
@@ -132,7 +132,7 @@ def main() -> None:
             spacing_scale=ell,
             first_index=0,
             spacing_label=r"grid spacing $h/\ell$",
-            title="Oscillator: second-order convergence of the eigenvalues",
+            title="Oscillator eigenvalue error against grid spacing",
         ),
         "oscillator_convergence",
         FIGURES,

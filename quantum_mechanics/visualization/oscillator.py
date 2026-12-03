@@ -71,7 +71,7 @@ def plot_uncertainty_ladder(
     ax.text(n_values[-1], 1.0, r"  Heisenberg bound", va="bottom", ha="right", fontsize=9)
     ax.set_xlabel("quantum number $n$")
     ax.set_ylabel(r"$\Delta x\,\Delta p\,/\,(\hbar/2)$")
-    ax.set_title("Oscillator uncertainty product: minimal only for the ground state")
+    ax.set_title("Oscillator uncertainty product")
     ax.xaxis.set_major_locator(plt.MaxNLocator(integer=True))
     ax.legend(loc="upper left")
     fig.tight_layout()

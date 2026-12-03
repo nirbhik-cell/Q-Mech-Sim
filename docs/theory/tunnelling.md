@@ -60,7 +60,7 @@ Place two identical barriers a short distance apart. The gap between them acts l
 Three facts, each checked in the validation report:
 
 - **Peak value.** For a symmetric structure the transmission at resonance is exactly 1.
-- **Peak positions.** When the barriers are thick the peaks lie on the bound states of the *finite well* of Phase 3 with the same width and depth (measured from the well floor). The offset decays as $e^{-2\kappa b}$ with barrier thickness $b$ and the bound state's decay constant $\kappa$.
+- **Peak positions.** When the barriers are thick the peaks lie on the bound states of the *finite well* with the same width and depth (measured from the well floor). The offset decays as $e^{-2\kappa b}$ with barrier thickness $b$ and the bound state's decay constant $\kappa$.
 - **Widths.** The peaks narrow quickly as the barriers thicken: the lowest level has FWHM $5.5\times10^{-4}$ at $b=0.3$ and $9.7\times10^{-6}$ at $b=0.5$.
 
 ## Superlattices
@@ -77,7 +77,7 @@ The transfer matrix handles a smooth potential only as a staircase. Two other ro
 
 $$T=\frac{\sinh^2(\pi k/\alpha)}{\sinh^2(\pi k/\alpha)+\cosh^2\big(\tfrac\pi2\sqrt{s-1}\big)}\quad(s>1),$$
 
-with $\cosh$ replaced by $\cos$ and $\sqrt{s-1}$ by $\sqrt{1-s}$ for $s<1$. It is verified in the tests against an independent 4000-layer staircase.
+with $\cosh$ replaced by $\cos$ and $\sqrt{s-1}$ by $\sqrt{1-s}$ for $s<1$.
 
 **WKB.** For a thick, smooth barrier, $T\approx\exp\left(-2\int\kappa\,dx\right)$ over the region where $V>E$. It has no prefactor, so it tracks the energy dependence but is systematically off:
 
@@ -93,7 +93,7 @@ so the boundary conditions use the **discrete** $q$. Setting $\psi_{N+1}=e^{iqh}
 
 The energy must lie in the band of the difference operator, $mEh^2/\hbar^2<2$, and the potential must vanish at the ends of the box so that both leads are free; both are checked.
 
-Step potentials are cell-averaged as in Phase 3, so the error is $O(h^2)$ for any alignment of the edges. The order is measured on grids whose barrier edges sit on grid points.
+Step potentials are cell-averaged as for the finite well, so the error is $O(h^2)$ for any alignment of the edges. The order is measured on grids whose barrier edges sit on grid points.
 
 ![Second-order convergence for a square barrier](../../results/figures/tunnelling_convergence_square.png)
 

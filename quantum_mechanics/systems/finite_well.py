@@ -24,16 +24,20 @@ Quantum numbers start at 1 (``first_quantum_number = 1``): odd ``n`` is even par
 odd parity, exactly as in the infinite well that this system reduces to as :math:`V_0\to\infty`.
 
 Numerically the problem lives on a finite box ``[-X, X]`` with ``psi = 0`` at the ends. A bound
-state decays as :math:`e^{-\kappa|x|}`, so the box shifts its energy by roughly
-:math:`e^{-2\kappa(X-a)}`. The default box is chosen from the most weakly bound state so that
-this is below about :math:`10^{-9}`.
+state decays as :math:`e^{-\kappa|x|}`, so the box shifts its energy by a relative amount of
+order :math:`e^{-2\kappa(X-a)}`. The default box takes :math:`X - a = 12/\kappa` for the most
+weakly bound state, but never more than :math:`X = 40a`. A state very close to the top of the
+well does not fit in that box and its computed energy is badly wrong; ``solve`` then warns.
 """
 
 from __future__ import annotations
 
+import warnings
+
 import numpy as np
 from scipy.optimize import brentq
 
+from quantum_mechanics.numerical.eigensolvers import EigenResult, Method
 from quantum_mechanics.numerical.grids import Grid1D
 from quantum_mechanics.systems.base import QuantumSystem1D
 from quantum_mechanics.units import DIMENSIONLESS, UnitSystem
@@ -101,8 +105,22 @@ class FiniteSquareWell(QuantumSystem1D):
         )
         return -self.depth * overlap / h
 
+    def solve(
+        self, n_points: int, n_states: int = 5, method: Method = "sparse", tol: float = 0.0
+    ) -> EigenResult:
+        """As the base class, with a warning if the box is too small for a requested state."""
+        highest = min(n_states, self.n_bound)
+        decay = np.exp(-2.0 * self.decay_constant(highest) * (self.x_max - self.half_width))
+        if decay > 1e-6:
+            warnings.warn(
+                f"state {highest} is weakly bound and has not decayed at the edge of the box "
+                f"(exp(-2 kappa (X - a)) = {decay:.1e}); pass a larger box_half_width",
+                stacklevel=2,
+            )
+        return super().solve(n_points, n_states=n_states, method=method, tol=tol)
+
     # --- exact solution ----------------------------------------------------------------------
-    def _solve_roots(self) -> np.ndarray:
+    def roots(self) -> np.ndarray:
         """All roots ``z`` of the matching conditions, ascending (cached)."""
         if self._roots is not None:
             return self._roots
@@ -132,17 +150,17 @@ class FiniteSquareWell(QuantumSystem1D):
     def _default_box(self) -> float:
         """Box half-width so the weakest bound state fits (probability :math:`e^{-24}` at the wall).
 
-        Clipped to between ``3a`` and ``40a`` so a state sitting at the threshold cannot demand an
-        unbounded box; the cap is documented rather than silent.
+        Clipped to between ``3a`` and ``40a``, so a state at the threshold cannot demand an
+        unbounded box.
         """
-        z = self._solve_roots()[-1]
+        z = self.roots()[-1]
         kappa = np.sqrt(max(self.z0**2 - z**2, 1e-30)) / self.half_width
         wanted = self.half_width + 12.0 / kappa
         return float(np.clip(wanted, 3.0 * self.half_width, 40.0 * self.half_width))
 
     def analytic_energies(self, n_states: int) -> np.ndarray:
         r""":math:`E_n = \hbar^2 z_n^2/(2ma^2) - V_0`, ascending. At most ``n_bound`` exist."""
-        roots = self._solve_roots()
+        roots = self.roots()
         if n_states > len(roots):
             raise ValueError(f"only {len(roots)} bound states exist, requested {n_states}")
         z = roots[:n_states]
@@ -159,7 +177,7 @@ class FiniteSquareWell(QuantumSystem1D):
 
     def analytic_wavefunction(self, n: int, x: np.ndarray) -> np.ndarray:
         """Exact normalised bound state ``n`` (1 is the ground state) on the whole line."""
-        roots = self._solve_roots()
+        roots = self.roots()
         if not 1 <= n <= len(roots):
             raise ValueError(f"n must be between 1 and {len(roots)}")
         x = np.asarray(x, dtype=float)
@@ -194,7 +212,7 @@ class FiniteSquareWell(QuantumSystem1D):
         Even states: :math:`\cos^2 z/\kappa / N`; odd: :math:`\sin^2 z/\kappa / N`, with the
         normalisation :math:`N` used in :meth:`analytic_wavefunction`.
         """
-        roots = self._solve_roots()
+        roots = self.roots()
         z = roots[n - 1]
         a = self.half_width
         k = z / a

@@ -83,7 +83,7 @@ def plot_scattering_state(
     ax.set_ylabel(r"$|\psi|^2$ (incident amplitude 1)")
     ax.set_xlim(x[0], x[-1])
     ax.set_ylim(0, 1.08 * float(np.max(density)))
-    ax.set_title(rf"Scattering state, $E={energy:.3g}$: interference, decay, transmission")
+    ax.set_title(rf"Scattering state at $E={energy:.3g}$")
     ax.legend(loc="upper right", fontsize=9)
     fig.tight_layout()
     return fig
@@ -100,7 +100,7 @@ def plot_tunnelling_width(
     ax.plot(widths, guide, "--", color=colors[1], label=rf"slope $-2\kappa={-2 * kappa:.3f}$")
     ax.set_xlabel("barrier width $a$")
     ax.set_ylabel(r"$\ln T$")
-    ax.set_title("Tunnelling probability falls exponentially with width")
+    ax.set_title("Transmission against barrier width")
     ax.legend(loc="upper right")
     fig.tight_layout()
     return fig
@@ -123,12 +123,12 @@ def plot_double_barrier(
             color="gray",
             lw=0.8,
             ls=":",
-            label="finite-well bound states (Lab 3)" if j == 0 else None,
+            label="finite-well bound states" if j == 0 else None,
         )
     ax.set_xlabel("energy $E$")
     ax.set_ylabel("transmission $T$")
     ax.set_ylim(1e-8, 2)
-    ax.set_title("Double barrier: transmission peaks at the quasi-bound levels")
+    ax.set_title("Double-barrier transmission")
     ax.legend(loc="lower right", fontsize=9)
     fig.tight_layout()
     return fig
@@ -147,7 +147,7 @@ def plot_superlattice(
         ax.set_ylabel(rf"$N={n}$")
         ax.grid(False)
     axes[-1].set_xlabel("energy $E$")
-    axes[0].set_title(r"Superlattice: minibands with $N-1$ transmission resonances each")
+    axes[0].set_title(r"Transmission through $N$ equal barriers")
     fig.tight_layout()
     return fig
 
@@ -196,7 +196,7 @@ def plot_scattering_convergence(
     ax.loglog(spacings, guide * 0.3, ":", color="gray", label=r"$\propto h^2$")
     ax.set_xlabel("grid spacing $h$")
     ax.set_ylabel(r"$|T_{\rm grid}-T_{\rm exact}|$")
-    ax.set_title("Scattering on a grid: second-order convergence of T")
+    ax.set_title("Grid-scattering error against spacing")
     ax.legend(loc="lower right", fontsize=9)
     fig.tight_layout()
     return fig

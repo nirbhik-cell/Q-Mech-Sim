@@ -36,8 +36,8 @@
     <link rel="stylesheet" href="{{ site.data.build.asset_base }}/assets/vendor/katex/katex.min.css">
     <style>
       /* project-page extras that the main stylesheet does not cover */
-      .phase-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding: 0; margin: 1rem 0 0; font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; }
-      .phase-nav a[aria-current] { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
+      .page-nav { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; padding: 0; margin: 1rem 0 0; font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; }
+      .page-nav a[aria-current] { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--accent); }
       .keynums { font: 500 0.82rem var(--font-mono); letter-spacing: 0.04em; color: var(--text-dim); margin-top: 0.4rem; }
       .article__body img { border: 1px solid var(--line); }
       .article__body table img { margin: 0; }
@@ -94,26 +94,19 @@
         <main id="main" tabindex="-1">
 <article class="article">
   <header class="article__header">
-    <a class="back-link" href="/projects/">&larr; Back to projects</a>
+    {% if page.slug == "" %}<a class="back-link" href="/projects/">&larr; Back to projects</a>{% else %}<a class="back-link" href="../">&larr; {{ site.title }}</a>{% endif %}
     <p class="eyebrow">{{ page.eyebrow | escape }}</p>
     <h1>{{ page.title | escape }}</h1>
     <p class="article__lede">{{ page.lede | escape }}</p>
     <p class="article__links"><a href="{{ site.repo }}" target="_blank" rel="noopener">Source on GitHub</a></p>
-    <ul class="phase-nav" aria-label="Pages in this project">{% for item in site.data.nav %}<li><a href="{{ rel }}{% if item.slug != "" %}{{ item.slug }}/{% endif %}"{% if item.slug == page.slug %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>{% endfor %}</ul>
+    <ul class="page-nav" aria-label="Topics">{% for item in site.data.nav %}<li><a href="{{ rel }}{% if item.slug != "" %}{{ item.slug }}/{% endif %}"{% if item.slug == page.slug %} aria-current="page"{% endif %}>{{ item.label | escape }}</a></li>{% endfor %}</ul>
   </header>
-  <nav class="toc" aria-labelledby="toc-title">
-    <h2 id="toc-title">On this page</h2>
-    <ol>{{ page.toc }}</ol>
-  </nav>
   <div class="article__body">
 {{ content }}
   </div>
 </article>
         </main>
         <footer class="site-footer">
-          <div class="site-footer__top">
-            <p>Every solver here is checked against an exact answer first.</p>
-          </div>
           <div class="site-footer__base">
             <span>&copy; 2026 Nirbhik Gupta</span>
             <a class="to-top" href="#main">Back to top &uarr;</a>

@@ -1,4 +1,4 @@
-"""Phase 3: finite square well figures, convergence study and validation data.
+"""Finite square well figures, convergence study and validation data.
 
 Usage:  python scripts/finite_well_study.py
 Writes PNGs (light and dark) to results/figures/ and JSON to results/data/.
@@ -126,7 +126,7 @@ def main() -> None:
             t,
             spacing_scale=A,
             spacing_label=r"grid spacing $h/a$",
-            title="Finite well: second-order convergence (edge on a grid point)",
+            title="Finite well error (well edge on a grid point)",
         ),
         "finite_well_convergence",
         FIGURES,

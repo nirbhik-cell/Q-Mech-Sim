@@ -131,7 +131,7 @@ def bloch_equations(
         \dot{\mathbf s}=\boldsymbol\omega\times\mathbf s
         -\Big(\frac{s_x}{T_2},\frac{s_y}{T_2},\frac{s_z-s_{\rm eq}}{T_1}\Big).
 
-    Derived independently of the Lindblad form; the tests show the two agree."""
+    Derived independently of the Lindblad form, so each checks the other."""
     w = np.asarray(omega, dtype=float)
     cross = np.array([[0.0, -w[2], w[1]], [w[2], 0.0, -w[0]], [-w[1], w[0], 0.0]])
     m = cross - np.diag([1.0 / t2, 1.0 / t2, 1.0 / t1])

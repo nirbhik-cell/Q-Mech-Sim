@@ -1,4 +1,4 @@
-"""Phase 6: spin-1/2 figures, studies and validation data.
+"""Spin-1/2 figures, studies and validation data.
 
 Usage:  python scripts/spin_study.py
 Writes PNGs (light and dark) to results/figures/ and JSON to results/data/spin_study.json.
@@ -54,10 +54,7 @@ def fitted_order(x: np.ndarray, err: np.ndarray) -> float:
     return float(np.polyfit(np.log(x), np.log(err), 1)[0])
 
 
-def main() -> None:
-    record: dict = {}
-
-    # ----------------------------------------------------------------- Pauli algebra
+def pauli_algebra(record):
     eps = np.zeros((3, 3, 3))
     for i, j, k in ((0, 1, 2), (1, 2, 0), (2, 0, 1)):
         eps[i, j, k], eps[j, i, k] = 1.0, -1.0
@@ -81,8 +78,10 @@ def main() -> None:
         "s_squared_residual": float(np.max(np.abs(s_squared - 0.75 * ident))),
     }
     print("pauli", record["pauli"])
+    return sx, sy, sz
 
-    # ----------------------------------------------------------------------- Larmor
+
+def larmor_precession(record):
     omega_vec = np.array([0.6, 0.0, 0.8])  # |omega| = 1
     ham = precession_hamiltonian(omega_vec)
     psi_x = eigenstate((1, 0, 0))
@@ -112,8 +111,10 @@ def main() -> None:
     )
     save_both(lambda th: plot_larmor(*comp, 1.0, th), "spin_larmor_components", FIGURES)
     print("larmor", record["larmor"])
+    return psi_x
 
-    # electron in 1 T, SI units: a full period of the Larmor precession
+
+def electron_in_one_tesla(psi_x, record):
     units = si()
     gamma = electron_gyromagnetic_ratio()
     b_field = 1.0
@@ -130,7 +131,8 @@ def main() -> None:
     }
     print("electron 1T", record["electron_1T"])
 
-    # -------------------------------------------------------------------- Rabi
+
+def rabi_oscillations(record):
     w0, w1 = 2.0, 0.3
     t_total = 40.0
     n_rabi = 4000
@@ -152,8 +154,10 @@ def main() -> None:
         "omega1": w1,
     }
     print("rabi max error", rabi_err)
+    return w0, w1
 
-    # resonance line shape after a pi pulse
+
+def rabi_lineshape(record, w0, w1):
     t_pi = np.pi / w1
     deltas = np.linspace(-3 * w1, 3 * w1, 400)
     omega_gen = np.hypot(deltas, w1)
@@ -182,7 +186,8 @@ def main() -> None:
     }
     print("lineshape", record["rabi_lineshape"])
 
-    # ------------------------------------------------------------- integrator order
+
+def integrator_order(record):
     w0c, w1c, wdc = 2.0, 0.3, 1.8
     t_c = 20.0
     ns = np.array([50, 100, 200, 400, 800])
@@ -206,7 +211,8 @@ def main() -> None:
     }
     print("orders", orders, errors)
 
-    # --------------------------------------------------------------- 2 pi rotation
+
+def spinor_rotation(record):
     angles = np.linspace(0, 4 * np.pi, 401)
     start = (UP + eigenstate((0, 0, -1))) / np.sqrt(2)
     amp = np.array([(rotation((0, 0, 1), a) @ start)[0] * np.sqrt(2) for a in angles])
@@ -225,7 +231,8 @@ def main() -> None:
     }
     print("spinor", record["spinor"])
 
-    # ------------------------------------------------------------------ Stern-Gerlach
+
+def stern_gerlach(record):
     rng = np.random.default_rng(20240607)
     shots = 4000
     s_angles = np.linspace(0, np.pi, 13)
@@ -267,7 +274,8 @@ def main() -> None:
     }
     print("stern-gerlach max |z|", np.max(np.abs(zs)), "sequence", down / n_seq)
 
-    # ------------------------------------------------------------------ uncertainty
+
+def spin_uncertainty_checks(record, sx, sy, sz):
     margin = np.inf
     sum_rule = 0.0
     for theta, phi in itertools.product(np.linspace(0, np.pi, 11), np.linspace(0, 2 * np.pi, 13)):
@@ -282,6 +290,18 @@ def main() -> None:
     }
     print("uncertainty", record["uncertainty"])
 
+
+def main() -> None:
+    record: dict = {}
+    sx, sy, sz = pauli_algebra(record)
+    psi_x = larmor_precession(record)
+    electron_in_one_tesla(psi_x, record)
+    w0, w1 = rabi_oscillations(record)
+    rabi_lineshape(record, w0, w1)
+    integrator_order(record)
+    spinor_rotation(record)
+    stern_gerlach(record)
+    spin_uncertainty_checks(record, sx, sy, sz)
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "spin_study.json").write_text(json.dumps(record, indent=2))
     print("wrote figures and results/data/spin_study.json")

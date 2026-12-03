@@ -21,7 +21,7 @@ def plot_graphical_solution(system: FiniteSquareWell, theme: str = "light") -> F
     """
     colors = series_colors(theme)
     z0 = system.z0
-    roots = system._solve_roots()
+    roots = system.roots()
     ymax = 1.25 * z0
     z = np.linspace(1e-6, z0, 6000)
     arc = np.sqrt(np.maximum(z0**2 - z**2, 0.0))
@@ -75,7 +75,7 @@ def plot_levels_vs_depth(
     ax.set_ylim(-1.0, 0.02)
     ax.set_xlabel(r"$z_0=\frac{a}{\hbar}\sqrt{2mV_0}$")
     ax.set_ylabel(r"$E_n/V_0$")
-    ax.set_title(r"Bound levels appear at $z_0 = (n-1)\pi/2$ and sink as the well deepens")
+    ax.set_title("Bound-state energies against well strength")
     fig.tight_layout()
     return fig
 
@@ -135,7 +135,7 @@ def plot_infinite_limit(z0_values: np.ndarray, ratios: np.ndarray, theme: str = 
     ax.set_xscale("log")
     ax.set_xlabel(r"$z_0$")
     ax.set_ylabel(r"$(E_1+V_0)\,/\,E_1^{\infty}$")
-    ax.set_title("Deep-well limit: the finite well approaches the infinite well")
+    ax.set_title("Ground state in the deep-well limit")
     ax.legend(loc="lower right")
     fig.tight_layout()
     return fig
@@ -158,7 +158,7 @@ def plot_alignment_effect(
     ax.axhline(0.0, color="gray", lw=0.8)
     ax.set_xlabel("interior points $N$")
     ax.set_ylabel(r"$(E_1-E_1^{\rm exact})/|E_1^{\rm exact}|\,/\,(h/a)^2$")
-    ax.set_title("Second-order error, alignment-dependent coefficient")
+    ax.set_title("Ground-state error coefficient and grid alignment")
     ax.legend(loc="best")
     fig.tight_layout()
     return fig

@@ -33,7 +33,7 @@ def plot_free_spreading(
     width_numeric: np.ndarray,
     width_exact: np.ndarray,
     theme: str = "light",
-    title: str = "Free Gaussian packet: propagated against the exact solution",
+    title: str = "Free Gaussian packet (dimensionless units)",
 ) -> Figure:
     r"""Left: :math:`|\psi|^2` at several times, numerical (dots) over exact (lines). Right: the
     width :math:`\Delta x(t)` against :math:`\sigma_0\sqrt{1+(\hbar t/2m\sigma_0^2)^2}`."""
@@ -63,7 +63,7 @@ def plot_temporal_convergence(
     errors: dict[str, np.ndarray],
     orders: dict[str, float],
     theme: str = "light",
-    title: str = "Error against the exact discrete evolution as the time step shrinks",
+    title: str = "Time-step error relative to the spectral solution",
 ) -> Figure:
     r"""Log-log :math:`L^2` error against :math:`\Delta t` for each scheme with fitted slopes, and
     :math:`\Delta t^2`, :math:`\Delta t^4` guides."""
@@ -144,8 +144,9 @@ def plot_split_operator_energy(
             times[dt], dev, color=colors[i % len(colors)], lw=1.2, label=rf"$\Delta t={dt:.3f}$"
         )
     ax.set_xlabel("$t$")
-    ax.set_ylabel(r"$\langle Hangle-\langle Hangle_0$")
-    ax.legend(fontsize=8, ncol=2)
+    ax.set_ylabel(r"$\langle H\rangle-\langle H\rangle_0$")
+    ax.set_ylim(top=0.45 * abs(min(np.min(d) for d in deviations.values())))
+    ax.legend(fontsize=8, ncol=4, loc="upper center")
     dts = np.array(list(deviations))
     amps = np.array([np.max(np.abs(d)) for d in deviations.values()])
     bx.loglog(dts, amps, "o-", color=colors[0], label="max deviation")
@@ -155,7 +156,7 @@ def plot_split_operator_energy(
     bx.legend(fontsize=9)
     bx.grid(True, which="both", alpha=0.5)
     _plain_log_ticks(bx)
-    fig.suptitle("Split operator: the energy oscillates but does not drift")
+    fig.suptitle("Split-operator energy error")
     fig.tight_layout()
     return fig
 
@@ -164,7 +165,7 @@ def plot_stability(
     ratios: np.ndarray,
     final_norms: dict[str, np.ndarray],
     theme: str = "light",
-    title: str = "Stability: norm after a fixed time against the time step",
+    title: str = "Norm after a fixed time against time step",
 ) -> Figure:
     r"""Final norm against :math:`\Delta t/\Delta t_{\max}`.
 
@@ -225,7 +226,7 @@ def plot_revival(
     bx.set_ylabel(r"$|\langle\psi_0|\psi(t)\rangle|^2$")
     bx.set_title("return probability")
     bx.set_ylim(0, 1.05)
-    fig.suptitle("Wavepacket in an infinite well: collapse and full revival")
+    fig.suptitle("Wavepacket revival in the infinite well")
     fig.tight_layout()
     return fig
 
