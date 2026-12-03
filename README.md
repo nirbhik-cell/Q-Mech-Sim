@@ -1,6 +1,6 @@
-# QuantumMechanicsLab
+# Quantum Mechanics Simulations
 
-**Undergraduate computational physics: numerical experiments in one-particle quantum mechanics, spin and open systems.**
+**Numerical experiments in one-particle quantum mechanics, spin and open systems.**
 
 $$\begin{gathered}\hat H\psi=E\psi,\qquad \hat H=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}+V(x)\\[6pt] \longrightarrow\;H_{ij}=-\frac{\hbar^2}{2m}\frac{\delta_{i+1,j}-2\delta_{ij}+\delta_{i-1,j}}{h^2}+V_i\delta_{ij}\end{gathered}$$
 
