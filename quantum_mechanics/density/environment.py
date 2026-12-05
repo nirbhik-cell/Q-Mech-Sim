@@ -2,8 +2,7 @@ r"""Decoherence from entanglement with an environment: the central-spin dephasin
 
 A system qubit couples to :math:`N` environment spins through :math:`H=\tfrac\hbar2\sigma_z^S
 \otimes\sum_kg_k\sigma_z^k`. The environment starts in :math:`|+\rangle^{\otimes N}`. The joint
-state
-stays pure, but the system's reduced state is mixed, and its coherence is
+state stays pure, but the system's reduced state is mixed, and its coherence is
 
 .. math:: \rho_{01}(t)=\rho_{01}(0)\prod_{k=1}^N\cos(g_kt).
 

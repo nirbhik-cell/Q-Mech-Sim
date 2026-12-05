@@ -175,6 +175,21 @@ class FiniteSquareWell(QuantumSystem1D):
         r""":math:`1/\kappa_n`: the distance over which the outside amplitude falls by e."""
         return 1.0 / self.decay_constant(n)
 
+    def _normalisation(self, n: int) -> tuple[float, float, float]:
+        r"""For state ``n`` with :math:`A=1`: its root ``z``, the integral of :math:`|\psi|^2`
+        outside the well and the integral over the whole line."""
+        a = self.half_width
+        z = self.roots()[n - 1]
+        k = z / a
+        kappa = np.sqrt(max(self.z0**2 - z**2, 0.0)) / a
+        if n % 2 == 1:
+            outside = np.cos(z) ** 2 / kappa
+            total = a + np.sin(2 * z) / (2 * k) + outside
+        else:
+            outside = np.sin(z) ** 2 / kappa
+            total = a - np.sin(2 * z) / (2 * k) + outside
+        return z, outside, total
+
     def analytic_wavefunction(self, n: int, x: np.ndarray) -> np.ndarray:
         """Exact normalised bound state ``n`` (1 is the ground state) on the whole line."""
         roots = self.roots()
@@ -182,18 +197,15 @@ class FiniteSquareWell(QuantumSystem1D):
             raise ValueError(f"n must be between 1 and {len(roots)}")
         x = np.asarray(x, dtype=float)
         a = self.half_width
-        z = roots[n - 1]
+        z, _, norm2 = self._normalisation(n)
         k = z / a
         kappa = np.sqrt(max(self.z0**2 - z**2, 0.0)) / a
-        even_parity = n % 2 == 1
         out = np.empty_like(x)
         inside = np.abs(x) < a
-        if even_parity:
-            norm2 = a + np.sin(2 * z) / (2 * k) + np.cos(z) ** 2 / kappa
+        if n % 2 == 1:  # even parity
             out[inside] = np.cos(k * x[inside])
             out[~inside] = np.cos(z) * np.exp(-kappa * (np.abs(x[~inside]) - a))
         else:
-            norm2 = a - np.sin(2 * z) / (2 * k) + np.sin(z) ** 2 / kappa
             out[inside] = np.sin(k * x[inside])
             out[~inside] = (
                 np.sign(x[~inside]) * np.sin(z) * np.exp(-kappa * (np.abs(x[~inside]) - a))
@@ -212,15 +224,5 @@ class FiniteSquareWell(QuantumSystem1D):
         Even states: :math:`\cos^2 z/\kappa / N`; odd: :math:`\sin^2 z/\kappa / N`, with the
         normalisation :math:`N` used in :meth:`analytic_wavefunction`.
         """
-        roots = self.roots()
-        z = roots[n - 1]
-        a = self.half_width
-        k = z / a
-        kappa = np.sqrt(max(self.z0**2 - z**2, 0.0)) / a
-        if n % 2 == 1:
-            outside = np.cos(z) ** 2 / kappa
-            total = a + np.sin(2 * z) / (2 * k) + outside
-        else:
-            outside = np.sin(z) ** 2 / kappa
-            total = a - np.sin(2 * z) / (2 * k) + outside
+        _, outside, total = self._normalisation(n)
         return float(outside / total)

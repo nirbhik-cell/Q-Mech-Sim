@@ -12,7 +12,7 @@ The particle is bound, meaning it stays near the well, when its energy lies betw
 
 Define
 
-$$k=\frac{\sqrt{2m(E+V_0)}}{\hbar},\qquad \kappa=\frac{\sqrt{-2mE}}{\hbar},\qquad z=ka,\qquad z_0=\frac a\hbar\sqrt{2mV_0},$$
+$$k=\frac{\sqrt{2m(E+V_0)}}{\hbar},\qquad \kappa=\frac{\sqrt{-2mE}}{\hbar},\qquad z=ka,\qquad z_0=\frac a\hbar\sqrt{2mV_0}.$$
 
 Here $k$ describes how fast the wave oscillates inside the well, $\kappa$ how fast it dies away outside, and $z_0$ measures how strong the well is. They are linked by $(ka)^2+(\kappa a)^2=z_0^2$. Because the well is symmetric, every state is either even (the same on both sides) or odd (the sign flips). This property is called parity.
 

@@ -125,7 +125,6 @@ class CrankNicolson(Propagator):
 
     The update is :math:`(1+i\tau H)\psi_{n+1}=(1-i\tau H)\psi_n` with :math:`\tau=\Delta t/2\hbar`.
 
-
     The Cayley transform of a Hermitian matrix is unitary, so the norm is conserved to rounding,
     and because it is a function of H alone it also conserves :math:`\langle H\rangle` exactly for a
     static potential. The error is second order, and the left-hand matrix is tridiagonal, so each
@@ -217,7 +216,7 @@ class RungeKutta4(Propagator):
     Fourth order and cheap, but neither unitary nor unconditionally stable. Its amplification factor
     on the imaginary axis is :math:`|R(iy)|^2=1-y^6/72+\dots`, so the norm decays slowly (at
     :math:`O(\Delta t^6)` per step) and the scheme is unstable once :math:`y=E_{\max}\Delta t/\hbar`
-    exceeds :math:`2\sqrt2`. It is here as the contrast that shows why the other three are used.
+    exceeds :math:`2\sqrt2`.
     """
 
     name = "RK4"

@@ -2,13 +2,13 @@
 
 This report shows how closely the computer reproduces the particle in a box, where every answer is known exactly. It covers the wavefunctions, the energies, how the error shrinks as the grid is refined, basic physical checks and speed.
 
-Every number here comes from `scripts/generate_figures.py`, `scripts/run_convergence.py`, run in dimensionless units ($\hbar=m=L=1$). Raw data is in `results/data/`.
+Every number here comes from `scripts/generate_figures.py` and `scripts/run_convergence.py`, run in dimensionless units ($\hbar=m=L=1$). Raw data is in `results/data/`.
 
 ## Eigenfunctions and densities
 
 ![First five eigenfunctions, numerical against exact](../../results/figures/infinite_well_eigenfunctions.png)
 
-The numerical and exact curves are indistinguishable. There is a reason for this: the eigenvectors of the finite-difference matrix are exactly $\sin(n\pi x_j/L)$, so the largest eigenfunction deviation measured is $\sim10^{-12}$ (rounding), for all five states.
+The numerical and exact curves are indistinguishable, because the eigenvectors of the finite-difference matrix are exactly $\sin(n\pi x_j/L)$, so the largest eigenfunction deviation measured is $\sim10^{-12}$ (rounding), for all five states.
 
 ![Probability densities of the first five states](../../results/figures/infinite_well_probability.png)
 

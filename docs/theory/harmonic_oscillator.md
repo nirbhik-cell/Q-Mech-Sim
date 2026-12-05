@@ -46,7 +46,7 @@ Only the ground state is a minimum-uncertainty state (a Gaussian). Contrast the 
 
 ## Classical against quantum
 
-How does the quantum particle compare with an ordinary swinging mass? A classical oscillator of energy $E_n$ has amplitude $A_n=\sqrt{2E_n/m\omega^2}=\ell\sqrt{2n+1}$ and spends time $dt=dx/|v|$ in $dx$, so its position density is
+A classical oscillator of energy $E_n$ has amplitude $A_n=\sqrt{2E_n/m\omega^2}=\ell\sqrt{2n+1}$ and spends time $dt=dx/|v|$ in $dx$, so its position density is
 
 $$P_{\rm cl}(x)=\frac{1}{\pi\sqrt{A_n^2-x^2}},\qquad |x|<A_n,$$
 

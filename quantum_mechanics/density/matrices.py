@@ -172,8 +172,7 @@ def concurrence(rho: np.ndarray) -> float:
     r"""Wootters concurrence of a two-qubit state: 0 for separable states, 1 for Bell states.
 
     :math:`C=\max(0,\lambda_1-\lambda_2-\lambda_3-\lambda_4)` with :math:`\lambda_i` the square
-    roots,
-    in decreasing order, of the eigenvalues of :math:`\rho\,(\sigma_y\otimes\sigma_y)\rho^*
+    roots, in decreasing order, of the eigenvalues of :math:`\rho\,(\sigma_y\otimes\sigma_y)\rho^*
     (\sigma_y\otimes\sigma_y)`.
     """
     r = np.asarray(rho, dtype=complex)

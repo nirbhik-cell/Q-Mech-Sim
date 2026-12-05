@@ -2,7 +2,7 @@
 
 This report checks the spin calculations. Spin has only two states, so exact answers exist for every calculation.
 
-Numbers come from `scripts/spin_study.py`. Raw data is in `results/data/spin_study.json`. Units are $\hbar=1$ unless stated. The state space is two-dimensional, so exact references exist for every check.
+Numbers come from `scripts/spin_study.py`. Raw data is in `results/data/spin_study.json`. Units are $\hbar=1$ unless stated.
 
 ## Pauli algebra
 
@@ -44,7 +44,7 @@ $\boldsymbol\omega=(0.6,0,0.8)$, $|\omega|=1$, two periods, 600 steps.
 
 The exact $\mathbf s(t)$ is the Rodrigues rotation.
 
-**Electron in 1 T (SI).** $\gamma_e=1.76085963023\times10^{11}$ rad s$^{-1}$ T$^{-1}$ (computed from $g_ee/2m_e$ and computed with CODATA 2018 constants), Larmor frequency $28.0250$ GHz, period $35.682$ ps, level splitting $\hbar\omega=115.90\ \mu$eV. After one period the Bloch vector returns to $8\times10^{-16}$ and a quarter period turns $x$ into $y$.
+**Electron in 1 T (SI).** $\gamma_e=1.76085963023\times10^{11}$ rad s$^{-1}$ T$^{-1}$ (computed from $g_ee/2m_e$ with CODATA 2018 constants), Larmor frequency $28.0250$ GHz, period $35.682$ ps, level splitting $\hbar\omega=115.90\ \mu$eV. After one period the Bloch vector returns to $8\times10^{-16}$ and a quarter period turns $x$ into $y$.
 
 ## Rabi oscillations
 
@@ -78,4 +78,4 @@ Fitted orders $1.997$ and $3.997$. The norm error is below $2.4\times10^{-14}$ f
 - One spin, with a prescribed classical field. No relaxation, dephasing, noise or multi-spin coupling (the density matrix study treats open systems).
 - The Monte-Carlo measurement check is statistical and seeded: a different seed gives different, equally valid, numbers. It shows agreement within binomial error, not exact equality.
 - The error floor for Larmor precession is rounding ($10^{-15}$), so those checks verify implementation, not an approximation; the integrator order is measured only for the time-dependent case.
-- The Rabi results are for the rotating-wave-free (exact) rotating field, which contains no counter-rotating term. A linearly polarised drive would add a Bloch-Siegert shift that this study does not cover.
+- The Rabi results are exact for a rotating field, which has no counter-rotating term, so no rotating wave approximation is made. A linearly polarised drive would add a Bloch-Siegert shift that this study does not cover.

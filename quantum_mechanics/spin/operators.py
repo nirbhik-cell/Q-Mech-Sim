@@ -110,8 +110,7 @@ def transition_probability(
 ) -> float:
     r"""Probability of finding spin up along ``n_to`` after preparing spin up along ``n_from``:
     :math:`|\langle n_{\rm to}|n_{\rm from}\rangle|^2=\tfrac12(1+\hat n_1\cdot\hat n_2)`, which is
-    :math:`\cos^2\frac\alpha2`
-    with :math:`\alpha` the angle between the two directions."""
+    :math:`\cos^2\frac\alpha2` with :math:`\alpha` the angle between the two directions."""
     return float(0.5 * (1.0 + _unit(n_from) @ _unit(n_to)))
 
 

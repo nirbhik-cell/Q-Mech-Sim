@@ -37,8 +37,9 @@ def _draw_sphere(ax, theme: str) -> None:
         ax.text(vec[0] * 1.08, vec[1] * 1.08, vec[2] * 1.08, label, color=t["text"], ha="center")
     ax.set_xlim(-1, 1)
     ax.set_ylim(-1, 1)
-    ax.set_zlim(-1, 1)
-    ax.set_box_aspect((1, 1, 1))
+    # off-centre limits move the sphere down, evening out the margins above and below
+    ax.set_zlim(-0.8, 1.2)
+    ax.set_box_aspect((1, 1, 1), zoom=1.2)
     ax.set_axis_off()
 
 
@@ -60,6 +61,14 @@ def plot_bloch_trajectories(
         ax.scatter(*path[0], color=c, s=28, marker="o")
         ax.scatter(*path[-1], color=c, s=36, marker="x")
     ax.view_init(*view)
+    # sphere outline: in orthographic projection, the great circle facing the viewer
+    ax.set_proj_type("ortho")
+    elev, azim = np.radians(view)
+    right = np.array([-np.sin(azim), np.cos(azim), 0.0])
+    up = np.array([-np.sin(elev) * np.cos(azim), -np.sin(elev) * np.sin(azim), np.cos(elev)])
+    phi = np.linspace(0, 2 * np.pi, 181)
+    rim = np.outer(np.cos(phi), right) + np.outer(np.sin(phi), up)
+    ax.plot(*rim.T, color=THEMES[theme]["dim"], lw=0.8)
     ax.legend(loc="upper left", fontsize=8)
     ax.set_title(title)
     fig.tight_layout()
@@ -130,9 +139,8 @@ def plot_rabi_lineshape(
     coupling: float,
     theme: str = "light",
 ) -> Figure:
-    r"""Flip probability after a pulse of length :math:`\pi/\omega_1`, against detuning,
-    the resonance
-    line :math:`\omega_1^2/(\Delta^2+\omega_1^2)\sin^2(\pi\Omega/2\omega_1)`."""
+    r"""Flip probability after a pulse of length :math:`\pi/\omega_1`, against detuning:
+    the resonance line :math:`\omega_1^2/(\Delta^2+\omega_1^2)\sin^2(\pi\Omega/2\omega_1)`."""
     colors = series_colors(theme)
     fig, ax = plt.subplots(figsize=(7.0, 4.0))
     ax.plot(detuning / coupling, exact, color=colors[0], label="exact")
@@ -190,9 +198,8 @@ def plot_spinor_rotation(
 ) -> Figure:
     r"""Rotation about z of the state :math:`(|{\uparrow}\rangle+|{\downarrow}\rangle)/\sqrt2` by an
     angle :math:`\alpha` from 0 to :math:`4\pi`. The component :math:`\langle{\uparrow}|\psi\rangle`
-    is
-    :math:`e^{-i\alpha/2}/\sqrt2`: its sign flips at :math:`2\pi` (the Bloch vector is back at its
-    start), and only :math:`4\pi` restores the spinor."""
+    is :math:`e^{-i\alpha/2}/\sqrt2`: its sign flips at :math:`2\pi` (the Bloch vector is back at
+    its start), and only :math:`4\pi` restores the spinor."""
     colors = series_colors(theme)
     fig, (ax, bx) = plt.subplots(1, 2, figsize=(10.0, 3.8))
     ax.plot(

@@ -35,7 +35,7 @@ A spin has two states, so it needs only $2\times2$ matrices. The `density/` fold
 
 The grid stores only the points between the two walls, and the wavefunction is zero at the walls. This also gives the infinite well an exact formula for its grid energies, which separates the error of the solver from the error of the grid.
 
-### Units are stated, never assumed
+### Units
 
 Every system accepts a unit system. The default sets $\hbar=m=1$. SI units are available.
 

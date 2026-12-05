@@ -1,8 +1,8 @@
 # Results: tunnelling and scattering
 
-This report checks the transmission calculations. Two independent methods are compared with each other, with textbook formulas and with the finite well energies found earlier.
+This report checks the transmission calculations. Two independent solvers are used: a transfer matrix (exact for piecewise-constant potentials) and a finite-difference scattering solver with transparent boundaries. They are compared with each other, with closed-form results and with the finite well bound states found earlier.
 
-Numbers come from `scripts/tunnelling_study.py`, in dimensionless units ($\hbar=m=1$). Raw data is in `results/data/tunnelling_study.json`. Two independent solvers are used: a transfer matrix (exact for piecewise-constant potentials) and a finite-difference scattering solver with transparent boundaries. Closed forms and the finite-well bound states serve as references.
+Numbers come from `scripts/tunnelling_study.py`, in dimensionless units ($\hbar=m=1$). Raw data is in `results/data/tunnelling_study.json`.
 
 ## Square barrier
 

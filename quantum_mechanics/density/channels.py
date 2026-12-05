@@ -31,8 +31,9 @@ class Channel:
         return int(np.asarray(self.kraus[0]).shape[1])
 
     def completeness_defect(self) -> float:
-        r"""Largest entry of :math:`\sum_kK_k^\dagger K_k-\mathbb 1` (0 for a trace-preserving
-        map)."""
+        r"""Largest entry of :math:`\sum_kK_k^\dagger K_k-\mathbb 1`.
+
+        It is 0 for a trace-preserving map."""
         total = sum(np.asarray(k).conj().T @ np.asarray(k) for k in self.kraus)
         return float(np.max(np.abs(total - np.eye(self.input_dim))))
 

@@ -107,14 +107,7 @@ def main() -> None:
         "norms": [norm_squared(result.states[:, k], result.grid.spacing) for k in range(N_STATES)],
         "max_orthogonality_defect": float(np.max(np.abs(gram - np.eye(N_STATES)))),
         "uncertainty_product_over_hbar_half": [u.product_over_minimum for u in unc],
-        "max_eigenfunction_error": [
-            float(
-                np.max(
-                    np.abs(result.states[:, k] - well.analytic_wavefunction(k + 1, result.grid.x))
-                )
-            )
-            for k in range(N_STATES)
-        ],
+        "max_eigenfunction_error": well.eigenfunction_errors(result).tolist(),
     }
     DATA.mkdir(parents=True, exist_ok=True)
     (DATA / "infinite_well_spectrum.json").write_text(json.dumps(record, indent=2))

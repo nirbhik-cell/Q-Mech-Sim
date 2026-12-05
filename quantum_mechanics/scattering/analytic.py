@@ -99,8 +99,8 @@ def wkb_transmission(
     r"""WKB tunnelling estimate :math:`T\approx\exp(-2\int\kappa\,dx)` with
     :math:`\kappa=\sqrt{2m(V-E)}/\hbar` over the region where :math:`V>E`.
 
-    It has no prefactor and is only meant for a thick, smooth barrier far below the top; the
-    comparison with the exact result is part of the validation, not an assumption.
+    It has no prefactor and is only meant for a thick, smooth barrier far below the top. Its
+    error is measured against the exact result in the validation report.
     """
     kappa = np.sqrt(2.0 * units.mass * np.clip(potential - energy, 0.0, None)) / units.hbar
     return float(np.exp(-2.0 * np.trapezoid(kappa, x)))

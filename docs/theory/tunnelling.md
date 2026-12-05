@@ -10,7 +10,7 @@ Nothing here moves in time. The solutions are steady waves, like a steady beam o
 
 For a particle incident from the left on a potential that vanishes far away,
 
-$$\psi(x)=\begin{cases}e^{ikx}+r\,e^{-ikx} & x\to-\infty\\ t\,e^{ikx} & x\to+\infty\end{cases},\qquad k=\frac{\sqrt{2mE}}{\hbar},$$
+$$\psi(x)=\begin{cases}e^{ikx}+r\,e^{-ikx} & x\to-\infty\\ t\,e^{ikx} & x\to+\infty\end{cases},\qquad k=\frac{\sqrt{2mE}}{\hbar}.$$
 
 Here $e^{ikx}$ is the incoming wave, $r$ the size of the reflected wave and $t$ the size of the transmitted wave. Counting how much probability flows in and out gives
 

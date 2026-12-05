@@ -4,13 +4,13 @@
 
 Here we solve $i\hbar\,\partial_t\psi=H\psi$, the equation that says how a wavefunction changes in time. A computer cannot follow time continuously, so it takes many small steps of length $\Delta t$. There are several ways to take a step. This page explains four of them and what each one gets right or wrong.
 
-The question is how the methods compare. For wave packets moving in one and two dimensions, see [TDSE-simulator](https://github.com/nirbhik-cell/TDSE-simulator).
+For wave packets moving in one and two dimensions, see [TDSE-simulator](https://github.com/nirbhik-cell/TDSE-simulator).
 
 ## The exact step
 
 For a time-independent $H$,
 
-$$\psi(t+\Delta t)=e^{-iH\Delta t/\hbar}\,\psi(t),$$
+$$\psi(t+\Delta t)=e^{-iH\Delta t/\hbar}\,\psi(t).$$
 
 This step is called unitary, which means it never changes the total probability $\|\psi\|^2=\sum_j|\psi_j|^2h$. The average energy $\langle H\rangle$ stays the same too. If $H$ itself changes with time, probability is still preserved but energy need not be. A good method stays close to the exact step and preserves as many of these quantities as it can.
 

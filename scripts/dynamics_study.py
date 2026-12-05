@@ -92,7 +92,6 @@ def free_packet(record):
         "spatial_order": fitted_order(hs, es),
     }
     print("free packet: spatial errors", es, "ratios", es[:-1] / es[1:])
-    return g
 
 
 def temporal_convergence(record):
@@ -369,7 +368,7 @@ def step_cost(record):
 
 def main() -> None:
     record: dict = {}
-    g = free_packet(record)
+    free_packet(record)
     g, p_ho, period, schemes, v_ho = temporal_convergence(record)
     gc, pc, vc = conservation(period, record)
     split_operator_energy(gc, pc, period, record, vc)

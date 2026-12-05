@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from quantum_mechanics.constants import JOULE_PER_EV
 from quantum_mechanics.spin import (
     PAULI,
     UP,
@@ -102,7 +103,7 @@ def larmor_precession(record):
         }
     save_both(
         lambda th: plot_bloch_trajectories(
-            [*paths, ("field direction", np.array([omega_vec * 1.0, omega_vec * 1.0]))],
+            [*paths, ("field direction", np.array([np.zeros(3), omega_vec]))],
             th,
             title="Larmor precession about the field direction (two periods)",
         ),
@@ -127,7 +128,7 @@ def electron_in_one_tesla(psi_x, record):
         "larmor_frequency_GHz": w_si / (2 * np.pi) / 1e9,
         "larmor_period_ps": period * 1e12,
         "state_return_error": float(np.max(np.abs(tr_si.bloch[-1] - tr_si.bloch[0]))),
-        "energy_splitting_ueV": float(units.hbar * w_si / 1.602176634e-19 * 1e6),
+        "energy_splitting_ueV": float(units.hbar * w_si / JOULE_PER_EV * 1e6),
     }
     print("electron 1T", record["electron_1T"])
 

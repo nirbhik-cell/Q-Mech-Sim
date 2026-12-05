@@ -160,7 +160,7 @@ DOC_TO_SLUG = {
     "docs/theory/spin.md": "spin",
     "docs/results/spin.md": "spin#results-spin-12",
     "docs/theory/density.md": "decoherence",
-    "docs/results/density.md": ("decoherence#results-density-matrices-and-decoherence"),
+    "docs/results/density.md": "decoherence#results-density-matrices-and-decoherence",
     "docs/theory/dynamics.md": "time-evolution",
     "docs/results/dynamics.md": "time-evolution#results-time-evolution",
     "docs/theory/tunnelling.md": "tunnelling",

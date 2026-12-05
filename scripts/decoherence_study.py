@@ -61,7 +61,7 @@ def local_noise(rho: np.ndarray, channel) -> np.ndarray:
 
 
 def channels(record):
-    channels = [
+    cases = [
         ("dephasing, p = 0.25", dephasing(0.25)),
         ("bit flip, p = 0.25", bit_flip(0.25)),
         ("depolarizing, p = 0.4", depolarizing(0.4)),
@@ -69,7 +69,7 @@ def channels(record):
     ]
     panels, checks = [], {}
     rng = np.random.default_rng(7)
-    for title, ch in channels:
+    for title, ch in cases:
         m, c = bloch_map(ch)
         panels.append((title, m, c))
         worst = 0.0
@@ -219,16 +219,15 @@ def entanglement_decay(record):
 def central_spin(plus, record):
     t_c = np.linspace(0.0, 12.0, 241)
     couplings_all = np.random.default_rng(11).uniform(0.2, 1.0, size=12)
-    series_c, errs, pur_c = [], [], []
+    series_c, errs, norm_defects = [], [], []
     for n in (1, 3, 6, 12):
         g = couplings_all[:n]
         formula = np.array([decoherence_factor(g, t) for t in t_c])
         full = np.array([reduced_system_state(plus, g, t)[0, 1] / 0.5 for t in t_c])
         errs.append(float(np.max(np.abs(full - formula))))
         series_c.append((n, formula, full))
-        pur_c.append(float(abs(np.linalg.norm(joint_state(plus, g, 5.0)) - 1.0)))
-    g12 = couplings_all
-    envelope = np.exp(-0.5 * np.sum(g12**2) * t_c**2)
+        norm_defects.append(float(abs(np.linalg.norm(joint_state(plus, g, 5.0)) - 1.0)))
+    envelope = np.exp(-0.5 * np.sum(couplings_all**2) * t_c**2)
     save_both(
         lambda th: plot_central_spin(t_c, series_c, envelope, th), "density_central_spin", FIGURES
     )
@@ -244,7 +243,7 @@ def central_spin(plus, record):
         "max_gaussian_error_t_below_0.5": float(
             np.max(np.abs(series_c[-1][1][early] - envelope[early]))
         ),
-        "joint_state_norm_defect": max(pur_c),
+        "joint_state_norm_defect": max(norm_defects),
         "revival_N1_coherence_at_pi_over_g": float(
             abs(decoherence_factor(couplings_all[:1], np.pi / couplings_all[0]))
         ),

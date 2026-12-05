@@ -2,10 +2,9 @@ r"""Spin in a magnetic field: Larmor precession, Rabi oscillations and time-depe
 
 Every Hamiltonian here is written :math:`H=\tfrac\hbar2\,\boldsymbol\omega(t)\cdot
 \boldsymbol\sigma`, so that :math:`\boldsymbol\omega` is the precession vector: the Bloch vector
-obeys
-:math:`\dot{\mathbf s}=\boldsymbol\omega\times\mathbf s`. For a particle with gyromagnetic ratio
-:math:`\gamma` in a field :math:`\mathbf B`, :math:`H=-\gamma\,\mathbf B\cdot\mathbf S` gives
-:math:`\boldsymbol\omega=-\gamma\mathbf B`.
+obeys :math:`\dot{\mathbf s}=\boldsymbol\omega\times\mathbf s`. For a particle with
+gyromagnetic ratio :math:`\gamma` in a field :math:`\mathbf B`,
+:math:`H=-\gamma\,\mathbf B\cdot\mathbf S` gives :math:`\boldsymbol\omega=-\gamma\mathbf B`.
 """
 
 from __future__ import annotations
@@ -63,8 +62,7 @@ def larmor_bloch_vector(
     r"""Exact Bloch vector after time ``t``.
 
     ``s0`` is rotated about :math:`\hat\omega` by :math:`|\omega|t` (Rodrigues' formula),
-    the solution
-    of :math:`\dot{\mathbf s}=\boldsymbol\omega\times\mathbf s`."""
+    the solution of :math:`\dot{\mathbf s}=\boldsymbol\omega\times\mathbf s`."""
     w = np.asarray(omega, dtype=float)
     mag = float(np.linalg.norm(w))
     s = np.asarray(s0, dtype=float)
